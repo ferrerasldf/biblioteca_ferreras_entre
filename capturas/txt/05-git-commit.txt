@@ -1,0 +1,3 @@
+﻿PS F:\Proyectos\biblioteca_ferreras_entre> git log --oneline --stat
+d2421d2 feat: estructura de la soluci├│n, dominio con IBaseRepository y migraci├│n inicial
+

@@ -1,0 +1,10 @@
+﻿PS F:\Proyectos\biblioteca_ferreras_entre> dotnet-ef migrations add InitialCreate --project src/BibliotecaFerreras.Infrastructure --startup-project src/BibliotecaFerreras.API
+Build started...
+Build succeeded.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+20261210141239_InitialCreate
+
