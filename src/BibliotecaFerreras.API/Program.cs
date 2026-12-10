@@ -1,7 +1,9 @@
 using BibliotecaFerreras.API.Auth;
+using BibliotecaFerreras.API.Swagger;
 using BibliotecaFerreras.Infrastructure;
 using BibliotecaFerreras.Infrastructure.Persistence;
 using Microsoft.Extensions.Hosting;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +33,19 @@ builder.Services.AddSwaggerGen(cfg =>
         Description = "API CRUD sobre Autores, Libros y Préstamos."
     });
     cfg.EnableAnnotations();
+
+    // Candado de JWT en Swagger: la definicion y el filtro que aplica solo a
+    // los endpoints con [Authorize].
+    cfg.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Token devuelto por POST /auth/login. Pegarlo tal cual, sin 'Bearer '."
+    });
+    cfg.OperationFilter<FiltroAutorizacion>();
 });
 
 // Capas de la aplicación

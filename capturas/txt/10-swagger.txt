@@ -1,0 +1,18 @@
+PS F:\Proyectos\biblioteca_ferreras_entre> curl http://localhost:5138/swagger/v1/swagger.json
+
+OpenAPI: 3.0.4   Biblioteca Ferreras API v1
+
+POST   /auth/login                      auth=-    respuestas: 200, 400, 401
+GET    /libros/antes-de-2000            auth=-    respuestas: 200, 500
+POST   /libros                          auth=JWT  respuestas: 201, 400, 401, 403, 404
+       Requiere el rol: admin.
+GET    /libros/populares                auth=-    respuestas: 200
+GET    /libros/buscar                   auth=-    respuestas: 200
+GET    /prestamos/no-devueltos          auth=-    respuestas: 200, 500
+GET    /prestamos/estadisticas/genero   auth=-    respuestas: 200
+PUT    /prestamos/{id}                  auth=JWT  respuestas: 200, 400, 401, 403, 404
+       Requiere el rol: admin.
+DELETE /prestamos/{id}                  auth=JWT  respuestas: 200, 401, 403, 404
+       Requiere el rol: admin.
+
+Candado Bearer definido en components.securitySchemes: Bearer

@@ -17,5 +17,9 @@ logs/
 TestResults/
 coverage*
 
+## Config local de OpenCode (no va al repositorio)
+opencode.json
+opencode.jsonc
+
 ## Capturas (se suben al final, ver README)
 # capturas/
