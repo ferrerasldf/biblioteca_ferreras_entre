@@ -11,6 +11,7 @@ namespace BibliotecaFerreras.API.Controllers;
 /// Endpoints de libros. GET abiertos; POST protegido con rol admin.
 /// </summary>
 [ApiController]
+[Tags("Libros")]
 [Route("libros")]
 public class LibrosController : ControllerBase
 {
@@ -23,10 +24,12 @@ public class LibrosController : ControllerBase
 
     /// <summary>
     /// Libros publicados antes del año indicado (2000 por defecto).
+    /// 400 si el parámetro anio no es un número.
     /// </summary>
     [HttpGet("antes-de-2000")]
     [AllowAnonymous]
     [ProducesResponseType(typeof(IReadOnlyList<LibroResumenDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<IActionResult> GetAntesDe2000([FromQuery] int anio = 2000)
     {
@@ -59,10 +62,14 @@ public class LibrosController : ControllerBase
         return CreatedAtAction(nameof(GetAntesDe2000), new { anio = 2000 }, resultado.Valor);
     }
 
-    /// <summary>Libros con más préstamos en los últimos N meses (extra).</summary>
+    /// <summary>
+    /// Libros con más préstamos en los últimos N meses (extra).
+    /// 400 si meses está fuera del rango 1-120.
+    /// </summary>
     [HttpGet("populares")]
     [AllowAnonymous]
     [ProducesResponseType(typeof(IReadOnlyList<LibroPopularDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GetPopulares([FromQuery] int meses = 6)
     {
         if (meses <= 0 || meses > 120)
@@ -74,10 +81,14 @@ public class LibrosController : ControllerBase
         return Ok(await _libros.GetPopularesAsync(meses));
     }
 
-    /// <summary>Consulta combinada por año, género y autor (extra).</summary>
+    /// <summary>
+    /// Consulta combinada por año, género y autor (extra).
+    /// 400 si anioDesde es mayor que anioHasta.
+    /// </summary>
     [HttpGet("buscar")]
     [AllowAnonymous]
     [ProducesResponseType(typeof(IReadOnlyList<LibroDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Buscar(
         [FromQuery] int? anioDesde,
         [FromQuery] int? anioHasta,

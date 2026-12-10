@@ -5,6 +5,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>81f1e97b-f942-410c-9fc3-478ebb9e265d</UserSecretsId>
+
+    <!-- Genera el .xml con los comentarios /// para que Swagger muestre
+         el summary de cada endpoint. 1591 = falta de comentario en un
+         tipo publico: solo se documentan controllers y endpoints. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

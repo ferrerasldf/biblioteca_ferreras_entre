@@ -35,6 +35,12 @@ builder.Services.AddSwaggerGen(cfg =>
     });
     cfg.EnableAnnotations();
 
+    // Carga los comentarios /// de controllers y endpoints: sin esto, Swagger
+    // no muestra el summary y la UI solo dice "POST /libros" sin explicar nada.
+    var xml = Path.Combine(AppContext.BaseDirectory, "BibliotecaFerreras.API.xml");
+    if (File.Exists(xml))
+        cfg.IncludeXmlComments(xml, includeControllerXmlComments: true);
+
     // Candado de JWT en Swagger: la definicion y el filtro que aplica solo a
     // los endpoints con [Authorize].
     cfg.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -64,7 +70,10 @@ app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
+    // Swashbuckle 11 sirve OpenAPI 3.0 por defecto; se opta por 3.1, que es la
+    // version que soporta Swashbuckle 10+ de serie.
+    app.UseSwagger(options => options.OpenApiVersion = OpenApiSpecVersion.OpenApi3_1);
+
     app.UseSwaggerUI(cfg =>
     {
         cfg.SwaggerEndpoint("/swagger/v1/swagger.json", "Biblioteca Ferreras API v1");

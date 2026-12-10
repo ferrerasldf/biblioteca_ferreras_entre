@@ -5,8 +5,10 @@ namespace BibliotecaFerreras.API.Controllers;
 /// <summary>
 /// GET / → portada de la API. Sirve para que al abrir la raíz sin /swagger
 /// se vea de un vistazo qué es y qué versión está implementada.
+/// No aparece en Swagger: es una página HTML, no un endpoint de datos.
 /// </summary>
 [ApiController]
+[ApiExplorerSettings(IgnoreApi = true)]
 [Route("/")]
 public class InicioController : ControllerBase
 {

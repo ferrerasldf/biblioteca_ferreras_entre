@@ -1,18 +1,34 @@
 PS F:\Proyectos\biblioteca_ferreras_entre> curl http://localhost:5138/swagger/v1/swagger.json
 
-OpenAPI: 3.0.4   Biblioteca Ferreras API v1   Swashbuckle 11
+OpenAPI: 3.1.2   Biblioteca Ferreras API v1   Swashbuckle 11
 
-POST   /auth/login                      auth=-    respuestas: 200, 400, 401
-GET    /libros/antes-de-2000            auth=-    respuestas: 200, 500
-POST   /libros                          auth=JWT  respuestas: 201, 400, 401, 403, 404
+POST   /auth/login                      tag=Auth       abierto cod: 200, 400, 401
+       Devuelve un token JWT valido durante Jwt:DuracionMinutos.
+400 si faltan datos, 401 si las credenciales no son validas.
+GET    /libros/antes-de-2000            tag=Libros     abierto cod: 200, 400, 500
+       Libros publicados antes del ano indicado (2000 por defecto).
+400 si el parametro anio no es un numero.
+POST   /libros                          tag=Libros     JWT     cod: 201, 400, 401, 403, 404
+       Inserta un libro. Requiere JWT con rol admin.
+400 modelo invalido . 404 el autor no existe . 401/403 sin token o rol insuficiente.
        Requiere el rol: admin.
-GET    /libros/populares                auth=-    respuestas: 200
-GET    /libros/buscar                   auth=-    respuestas: 200
-GET    /prestamos/no-devueltos          auth=-    respuestas: 200, 500
-GET    /prestamos/estadisticas/genero   auth=-    respuestas: 200
-PUT    /prestamos/{id}                  auth=JWT  respuestas: 200, 400, 401, 403, 404
+GET    /libros/populares                tag=Libros     abierto cod: 200, 400
+       Libros con mas prestamos en los ultimos N meses (extra).
+400 si meses esta fuera del rango 1-120.
+GET    /libros/buscar                   tag=Libros     abierto cod: 200, 400
+       Consulta combinada por ano, genero y autor (extra).
+400 si anioDesde es mayor que anioHasta.
+GET    /prestamos/no-devueltos          tag=Prestamos  abierto cod: 200, 500
+       Autores y libros prestados que aun no se han devuelto (fecha_devolucion null).
+GET    /prestamos/estadisticas/genero   tag=Prestamos  abierto cod: 200
+       Estadistica: prestamos agrupados por genero (extra).
+PUT    /prestamos/{id}                  tag=Prestamos  JWT     cod: 200, 400, 401, 403, 404
+       Actualiza la fecha_devolucion de un prestamo. Requiere rol admin.
+404 no existe . 400 fecha anterior al prestamo.
        Requiere el rol: admin.
-DELETE /prestamos/{id}                  auth=JWT  respuestas: 200, 401, 403, 404
+DELETE /prestamos/{id}                  tag=Prestamos  JWT     cod: 200, 400, 401, 403, 404
+       Elimina un prestamo. Requiere rol admin. 404 si no existe, 400 si el id no es positivo.
        Requiere el rol: admin.
 
-Candado Bearer en components.securitySchemes: Bearer
+Tags: Auth, Libros, Prestamos
+Esquemas: ConteoPorGeneroDto, LibroCrearDto, LibroDto, LibroPopularDto, LibroResumenDto, LoginDto, PrestamoActualizarDto, PrestamoDto, PrestamoNoDevueltoDto, ProblemDetails

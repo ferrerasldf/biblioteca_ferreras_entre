@@ -9,6 +9,7 @@ namespace BibliotecaFerreras.API.Controllers;
 /// POST /auth/login → emite el JWT usado por los endpoints protegidos.
 /// </summary>
 [ApiController]
+[Tags("Auth")]
 [Route("auth")]
 public class AuthController : ControllerBase
 {

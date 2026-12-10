@@ -11,6 +11,7 @@ namespace BibliotecaFerreras.API.Controllers;
 /// Endpoints de préstamos. GET abiertos; PUT y DELETE con rol admin.
 /// </summary>
 [ApiController]
+[Tags("Prestamos")]
 [Route("prestamos")]
 public class PrestamosController : ControllerBase
 {
@@ -67,11 +68,12 @@ public class PrestamosController : ControllerBase
     }
 
     /// <summary>
-    /// Elimina un préstamo. Requiere rol admin. 404 si no existe.
+    /// Elimina un préstamo. Requiere rol admin. 404 si no existe, 400 si el id no es positivo.
     /// </summary>
     [HttpDelete("{id:int}")]
     [Authorize(Roles = UsuariosSeed.RolAdmin)]
     [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
