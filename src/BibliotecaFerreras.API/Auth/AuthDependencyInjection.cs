@@ -1,48 +1,29 @@
-using System.Text;
 using BibliotecaFerreras.API.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
 public static class AuthDependencyInjection
 {
     /// <summary>
-    /// Configura la autenticación por JWT. La clave se lee de configuración
-    /// (User Secrets en desarrollo) y nunca se guarda en el repositorio.
+    /// Configura la autentificacion por JWT.
+    ///
+    /// La configuracion NO se lee aqui: IOptions<JwtConfig> se enlaza de forma
+    /// perezosa y OpcionesJwtBearer se construye en la primera peticion. Asi el
+    /// generador y el validador siempre ven la misma clave, aunque se añadan
+    /// fuentes de configuracion al construir el host (caso de los tests).
     /// </summary>
     public static IServiceCollection AddJwtAuth(
         this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<JwtConfig>(configuration.GetSection(JwtConfig.Seccion));
+        services.AddSingleton<IOptionsJwtConfig, OptionsJwtConfig>();
         services.AddSingleton<IGeneradorJwt, GeneradorJwt>();
 
-        var config = configuration.GetSection(JwtConfig.Seccion).Get<JwtConfig>()
-            ?? throw new InvalidOperationException(
-                "Falta la sección 'Jwt' en la configuración (user-secrets o appsettings).");
-
-        if (string.IsNullOrWhiteSpace(config.Clave) || config.Clave.Length < 32)
-            throw new InvalidOperationException(
-                "Jwt:Clave debe tener al menos 32 caracteres. Ejecuta: " +
-                "dotnet user-secrets set \"Jwt:Clave\" \"...\" --project src/BibliotecaFerreras.API");
-
+        services.AddSingleton<IConfigureOptions<JwtBearerOptions>, OpcionesJwtBearer>();
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-            .AddJwtBearer(options =>
-            {
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = true,
-                    ValidIssuer = config.Issuer,
-                    ValidateAudience = true,
-                    ValidAudience = config.Audience,
-                    ValidateLifetime = true,
-                    ClockSkew = TimeSpan.FromMinutes(1),
-                    ValidateIssuerSigningKey = true,
-                    IssuerSigningKey = new SymmetricSecurityKey(
-                        Encoding.UTF8.GetBytes(config.Clave))
-                };
-            });
+            .AddJwtBearer();
 
         services.AddAuthorization();
 

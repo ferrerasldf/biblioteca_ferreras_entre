@@ -26,6 +26,7 @@
     <ProjectReference Include="..\..\src\BibliotecaFerreras.API\BibliotecaFerreras.API.csproj" />
     <ProjectReference Include="..\..\src\BibliotecaFerreras.Application\BibliotecaFerreras.Application.csproj" />
     <ProjectReference Include="..\..\src\BibliotecaFerreras.Domain\BibliotecaFerreras.Domain.csproj" />
+    <ProjectReference Include="..\..\src\BibliotecaFerreras.Infrastructure\BibliotecaFerreras.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
