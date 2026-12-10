@@ -327,6 +327,8 @@ porque las herramientas de diseño ya se encargan de aplicar el esquema.
 | `capturas/11-respuestas_*.png` | Respuestas reales agrupadas en positivas y negativas |
 | `capturas/12-swagger-ui.png` | Swagger UI completo con tags y descriptions |
 | `capturas/13-swagger-authorize.png` | Diálogo Authorize con el token pegado |
+| `capturas/14-arquitectura-codigo.png` | Solución, árbol de carpetas por capas y dependencias |
+| `capturas/15-patron-repository.png` | Patrones: `IBaseRepository<T>`, `Resultado<T>` y por qué |
 | `capturas/sw-01 … sw-13` | Cada endpoint ejecutado desde Swagger con su código: 200, 201, 400, 401, 403 y 404 |
 
 Las `sw-*` están hechas contra la UI original (sin tocar el DOM): se abre el

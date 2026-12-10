@@ -1,0 +1,94 @@
+PATRONES DE DISENO ELEGIDOS - por que estan ahi y no en otro sitio
+
+==========================================================================
+1) PATRON REPOSITORIO  ->  src/BibliotecaFerreras.Domain/Interfaces/IBaseRepository.cs
+==========================================================================
+
+namespace BibliotecaFerreras.Domain.Interfaces;
+
+/// <summary>
+/// Repositorio genA?rico. Centraliza el CRUD para cualquier entidad con clave
+/// entera, de modo que los repositorios concretos solo aA?aden consultas propias.
+/// Es la pieza que permite testear los servicios sin tocar la base de datos real.
+/// </summary>
+public interface IBaseRepository<T> where T : class
+{
+    Task<T?> GetByIdAsync(int id);
+    Task<IReadOnlyList<T>> GetAllAsync();
+    Task AddAsync(T entity);
+    Task UpdateAsync(T entity);
+    Task DeleteAsync(T entity);
+    Task<bool> ExistsAsync(int id);
+
+    /// <summary>
+    /// Guarda los cambios pendientes del contexto. Los servicios lo llaman al final
+    /// de cada operaciA?n para que el repositorio no decida cuA?ndo se persiste.
+    /// </summary>
+    Task SaveChangesAsync();
+}
+
+  Por que: el servicio depende de la interfaz, no de EF Core. Permite
+  sustituir el repositorio por un doble en un test sin tocar PostgreSQL.
+  Los repositorios concretos (Autor/Libro/Prestamo) solo anaden sus
+  consultas; el CRUD comun esta escrito una sola vez en BaseRepository<T>.
+
+==========================================================================
+2) PATRON RESULTADO (sin excepciones para el flujo de negocio)
+  ->  src/BibliotecaFerreras.Application/Common/Resultado.cs
+==========================================================================
+
+namespace BibliotecaFerreras.Application.Common;
+
+/// <summary>
+/// Resultado de una operaciA?n de negocio sin usar excepciones para el flujo
+/// normal. AsA? un error de validaciA?n (autor inexistente, prA?stamo no encontrado)
+/// se convierte en un 400/404 limpio en vez de un 500.
+/// </summary>
+public class Resultado
+{
+    public bool Correcto { get; }
+    public string? Error { get; }
+    public int CodigoHttp { get; }
+
+    protected Resultado(bool correcto, string? error, int codigoHttp)
+    {
+        Correcto = correcto;
+        Error = error;
+        CodigoHttp = codigoHttp;
+    }
+
+    public static Resultado Ok() => new(true, null, 200);
+    public static Resultado Creado() => new(true, null, 201);
+    public static Resultado Fallo(string error, int codigoHttp) => new(false, error, codigoHttp);
+}
+
+public class Resultado<T> : Resultado
+{
+    public T? Valor { get; }
+
+    private Resultado(bool correcto, T? valor, string? error, int codigoHttp)
+        : base(correcto, error, codigoHttp)
+    {
+        Valor = valor;
+    }
+
+    public static Resultado<T> Ok(T valor) => new(true, valor, null, 200);
+    public static Resultado<T> Creado(T valor) => new(true, valor, null, 201);
+    public new static Resultado<T> Fallo(string error, int codigoHttp) =>
+        new(false, default, error, codigoHttp);
+}
+
+  Por que: un autor inexistente no es un fallo del sistema, es un caso
+  normal. Devolver Fallo(mensaje, 404) evita que un 400/404 se convierta
+  en un 500 y hace el flujo lineal, sin try/catch por todas partes.
+
+==========================================================================
+3) OTROS PATRONES DEL PROYECTO
+==========================================================================
+
+  - Inversion de control: los servicios reciben IBaseRepository<T> por
+    constructor (DI), nunca instancian nada.
+  - Patron fachada: AddInfrastructure()/AddApplication()/AddJwtAuth()
+    ocultan el registro de cada capa; la API no sabe que hay EF Core.
+  - DTOs: la API nunca expone entidades, solo modelos de entrada/salida.
+  - Capas con dependencias unidireccionales (ver captura 14).

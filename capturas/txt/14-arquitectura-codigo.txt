@@ -1,0 +1,80 @@
+PS F:\Proyectos\biblioteca_ferreras_entre> dotnet sln BibliotecaFerreras.slnx list
+
+  src\BibliotecaFerreras.API\BibliotecaFerreras.API.csproj
+  src\BibliotecaFerreras.Application\BibliotecaFerreras.Application.csproj
+  src\BibliotecaFerreras.Domain\BibliotecaFerreras.Domain.csproj
+  src\BibliotecaFerreras.Infrastructure\BibliotecaFerreras.Infrastructure.csproj
+  tests\BibliotecaFerreras.Tests\BibliotecaFerreras.Tests.csproj
+
+PS F:\Proyectos\biblioteca_ferreras_entre> tree src /F /A | findstr /I cs
+
+|-- BibliotecaFerreras.API\
+|   |-- Auth\
+|   |   |-- AuthDependencyInjection.cs
+|   |   |-- GeneradorJwt.cs
+|   |   |-- JwtConfig.cs
+|   |   \-- UsuariosSeed.cs
+|   |-- Controllers\
+|   |   |-- AuthController.cs
+|   |   |-- InicioController.cs
+|   |   |-- LibrosController.cs
+|   |   \-- PrestamosController.cs
+|   |-- Properties\
+|   \-- Swagger\
+|       \-- FiltroAutorizacion.cs
+|   \-- Program.cs
+|-- BibliotecaFerreras.Application\
+|   |-- Common\
+|   |   \-- Resultado.cs
+|   |-- Dtos\
+|   |   |-- LibroCrearDto.cs
+|   |   |-- LibroDto.cs
+|   |   |-- LibroResumenDto.cs
+|   |   |-- PrestamoActualizarDto.cs
+|   |   \-- PrestamoDto.cs
+|   \-- Services\
+|       |-- IServicios.cs
+|       |-- LibroService.cs
+|       \-- PrestamoService.cs
+|   \-- DependencyInjection.cs
+|-- BibliotecaFerreras.Domain\
+|   |-- Dtos\
+|   |   \-- ConsultasDto.cs
+|   |-- Entities\
+|   |   |-- Autor.cs
+|   |   |-- Libro.cs
+|   |   \-- Prestamo.cs
+|   \-- Interfaces\
+|       |-- IAutorRepository.cs
+|       |-- IBaseRepository.cs
+|       |-- ILibroRepository.cs
+|       \-- IPrestamoRepository.cs
+\-- BibliotecaFerreras.Infrastructure\
+    |-- Migrations\
+    |   |-- 20261210150521_InitialCreate.cs
+    |   |-- 20261210150521_InitialCreate.Designer.cs
+    |   |-- 20261210151500_OptimizarPrestamosNoDevueltos.cs
+    |   \-- BibliotecaContextModelSnapshot.cs
+    |-- Persistence\
+    |   |-- BibliotecaContext.cs
+    |   \-- SeedDatos.cs
+    \-- Repositories\
+        |-- AutorRepository.cs
+        |-- BaseRepository.cs
+        |-- LibroRepository.cs
+        \-- PrestamoRepository.cs
+    \-- DependencyInjection.cs
+
+Capas y dependencias:
+  BibliotecaFerreras.Domain          entidades, IBaseRepository<T>, DTOs de consulta
+      ^
+  BibliotecaFerreras.Application     servicios, DTOs de entrada/salida, Resultado<T>
+      ^
+  BibliotecaFerreras.Infrastructure  DbContext, repositorios, migraciones, seed
+      ^
+  BibliotecaFerreras.API             controllers, JWT, Swagger, configuracion
+      ^
+  BibliotecaFerreras.Tests           xUnit + WebApplicationFactory
+
+Regla: las dependencias siempre apuntan hacia dentro. Domain no conoce
+Infrastructure ni Application, y Application no conoce la API.
