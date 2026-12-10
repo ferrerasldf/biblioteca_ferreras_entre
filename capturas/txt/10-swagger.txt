@@ -1,6 +1,6 @@
 PS F:\Proyectos\biblioteca_ferreras_entre> curl http://localhost:5138/swagger/v1/swagger.json
 
-OpenAPI: 3.0.4   Biblioteca Ferreras API v1
+OpenAPI: 3.0.4   Biblioteca Ferreras API v1   Swashbuckle 11
 
 POST   /auth/login                      auth=-    respuestas: 200, 400, 401
 GET    /libros/antes-de-2000            auth=-    respuestas: 200, 500
@@ -15,4 +15,4 @@ PUT    /prestamos/{id}                  auth=JWT  respuestas: 200, 400, 401, 403
 DELETE /prestamos/{id}                  auth=JWT  respuestas: 200, 401, 403, 404
        Requiere el rol: admin.
 
-Candado Bearer definido en components.securitySchemes: Bearer
+Candado Bearer en components.securitySchemes: Bearer

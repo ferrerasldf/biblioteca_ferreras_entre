@@ -1,6 +1,7 @@
 using BibliotecaFerreras.API.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 
 namespace BibliotecaFerreras.API.Controllers;
 
@@ -12,17 +13,19 @@ namespace BibliotecaFerreras.API.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly IGeneradorJwt _generadorJwt;
+    private readonly JwtConfig _config;
 
-    public AuthController(IGeneradorJwt generadorJwt)
+    public AuthController(IGeneradorJwt generadorJwt, IOptions<JwtConfig> config)
     {
         _generadorJwt = generadorJwt;
+        _config = config.Value;
     }
 
     public record LoginDto(string Usuario, string Clave);
 
     /// <summary>
-    /// Devuelve un token JWT válido durante Jwt:DuracionMinutos.
-    /// 400 si faltan datos, 401 si las credenciales no son válidas.
+    /// Devuelve un token JWT valido durante Jwt:DuracionMinutos.
+    /// 400 si faltan datos, 401 si las credenciales no son validas.
     /// </summary>
     [HttpPost("login")]
     [AllowAnonymous]
@@ -32,11 +35,17 @@ public class AuthController : ControllerBase
     public IActionResult Login([FromBody] LoginDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.Usuario) || string.IsNullOrWhiteSpace(dto.Clave))
-            return BadRequest(new { mensaje = "Usuario y clave son obligatorios" });
+            return Problem(
+                title: "Datos invalidos",
+                detail: "Usuario y clave son obligatorios",
+                statusCode: StatusCodes.Status400BadRequest);
 
         var usuario = UsuariosSeed.Buscar(dto.Usuario, dto.Clave);
         if (usuario is null)
-            return Unauthorized(new { mensaje = "Credenciales no válidas" });
+            return Problem(
+                title: "No autorizado",
+                detail: "Credenciales no validas",
+                statusCode: StatusCodes.Status401Unauthorized);
 
         var token = _generadorJwt.Generar(usuario.Usuario, usuario.Rol);
 
@@ -44,7 +53,7 @@ public class AuthController : ControllerBase
         {
             token,
             rol = usuario.Rol,
-            expira_en_minutos = 60,
+            expira_en_minutos = _config.DuracionMinutos,
             endpoints_protegidos = new[] { "POST /libros", "PUT /prestamos/{id}", "DELETE /prestamos/{id}" }
         });
     }

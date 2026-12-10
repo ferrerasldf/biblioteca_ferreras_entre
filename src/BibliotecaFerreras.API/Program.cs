@@ -77,10 +77,11 @@ app.UseAuthorization();
 app.MapControllers();
 
 // Migraciones pendientes + datos de prueba (idempotente).
-// Se hace aqui, justo despues de construir la app, para que valga tanto en
-// produccion como en los tests (WebApplicationFactory ejecuta este tramo).
-using (var scope = app.Services.CreateScope())
+// EF.IsDesignTime evita que las herramientas de diseño (dotnet ef migrations add,
+// database update) ejecuten este tramo: ellos ya se encargan de aplicar el esquema.
+if (!EF.IsDesignTime)
 {
+    using var scope = app.Services.CreateScope();
     var contexto = scope.ServiceProvider.GetRequiredService<BibliotecaContext>();
     await contexto.Database.MigrateAsync();
     await SeedDatos.SembrarAsync(contexto);

@@ -31,7 +31,8 @@ public class GeneradorJwt : IGeneradorJwt
         var claims = new[]
         {
             new Claim(JwtRegisteredClaimNames.Sub, usuario),
-            new Claim(JwtRegisteredClaimNames.UniqueName, usuario),
+            // ClaimTypes.Name se serializa como "unique_name" y en la lectura
+            // vuelve a ClaimTypes.Name: añadirlo a mano duplicaria el claim.
             new Claim(ClaimTypes.Name, usuario),
             new Claim(ClaimTypes.Role, rol),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())

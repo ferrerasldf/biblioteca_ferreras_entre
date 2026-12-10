@@ -51,9 +51,9 @@ public class LibrosController : ControllerBase
 
         if (!resultado.Correcto)
         {
-            if (resultado.CodigoHttp == 404)
-                return NotFound(new { mensaje = resultado.Error });
-            return BadRequest(new { mensaje = resultado.Error });
+            return resultado.CodigoHttp == 404
+                ? Problem(title: "No encontrado", detail: resultado.Error, statusCode: 404)
+                : Problem(title: "Datos invalidos", detail: resultado.Error, statusCode: 400);
         }
 
         return CreatedAtAction(nameof(GetAntesDe2000), new { anio = 2000 }, resultado.Valor);
@@ -66,7 +66,10 @@ public class LibrosController : ControllerBase
     public async Task<IActionResult> GetPopulares([FromQuery] int meses = 6)
     {
         if (meses <= 0 || meses > 120)
-            return BadRequest(new { mensaje = "El parámetro meses debe estar entre 1 y 120" });
+            return Problem(
+                title: "Datos invalidos",
+                detail: "El parametro meses debe estar entre 1 y 120",
+                statusCode: 400);
 
         return Ok(await _libros.GetPopularesAsync(meses));
     }
@@ -82,7 +85,10 @@ public class LibrosController : ControllerBase
         [FromQuery] int? autorId)
     {
         if (anioDesde is not null && anioHasta is not null && anioDesde > anioHasta)
-            return BadRequest(new { mensaje = "anioDesde no puede ser mayor que anioHasta" });
+            return Problem(
+                title: "Datos invalidos",
+                detail: "anioDesde no puede ser mayor que anioHasta",
+                statusCode: 400);
 
         return Ok(await _libros.BuscarAsync(anioDesde, anioHasta, genero, autorId));
     }

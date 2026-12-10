@@ -63,7 +63,7 @@ public class LibrosPostTests
         Assert.Equal(HttpStatusCode.NotFound, respuesta.StatusCode);
 
         using var json = JsonDocument.Parse(await respuesta.Content.ReadAsStringAsync());
-        Assert.Contains("999999", json.RootElement.GetProperty("mensaje").GetString());
+        Assert.Contains("999999", json.RootElement.GetProperty("detail").GetString());
     }
 
     // ---------- Validacion de datos ----------

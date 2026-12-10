@@ -148,23 +148,7 @@ HTTP 200
                       "genero":  "Novela"
                   },
                   {
-                      "libro_id":  27,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  22,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  24,
+                      "libro_id":  33,
                       "titulo":  "Libro creado por el test",
                       "autor_id":  1,
                       "autor":  "Gabriel Garcia Marquez",
@@ -181,6 +165,38 @@ HTTP 200
                   },
                   {
                       "libro_id":  26,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  27,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  30,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  31,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  32,
                       "titulo":  "Libro creado por el test",
                       "autor_id":  1,
                       "autor":  "Gabriel Garcia Marquez",
@@ -228,6 +244,22 @@ HTTP 200
                       "genero":  "Novela"
                   },
                   {
+                      "libro_id":  22,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  24,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
                       "libro_id":  23,
                       "titulo":  "Libro de prueba tecnica",
                       "autor_id":  1,
@@ -244,11 +276,27 @@ HTTP 200
                       "genero":  "Novela"
                   },
                   {
+                      "libro_id":  34,
+                      "titulo":  "Libro de prueba tecnica",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1995,
+                      "genero":  "Novela"
+                  },
+                  {
                       "libro_id":  11,
                       "titulo":  "Pedro Paramo",
                       "autor_id":  6,
                       "autor":  "Laura Esquivel",
                       "anio_publicacion":  1955,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  29,
+                      "titulo":  "Rayuela",
+                      "autor_id":  3,
+                      "autor":  "Julio Cortazar",
+                      "anio_publicacion":  1963,
                       "genero":  "Novela"
                   },
                   {
@@ -260,7 +308,7 @@ HTTP 200
                       "genero":  "Novela"
                   }
               ],
-    "Count":  21
+    "Count":  27
 }
 
 --------------------------------------------------------------------------
@@ -276,7 +324,7 @@ HTTP 400
                                 "The value \u00271999\u0027; DROP TABLE Libros;--\u0027 is not valid."
                             ]
                },
-    "traceId":  "00-a7b8a15158a52ad3d27402e786d03b92-f82e8a8892194c58-00"
+    "traceId":  "00-498c39948754fc41f36db74de20e46d9-ae7ccea0f93b4fa7-00"
 }
 
 ==========================================================================

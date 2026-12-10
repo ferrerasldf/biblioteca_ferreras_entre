@@ -1,5 +1,5 @@
 PRUEBAS DE ENDPOINTS - Biblioteca Ferreras API
-Fecha: 2026-12-10 11:39:00
+Fecha: 2026-12-10 13:00:48
 URL base: http://localhost:5138
 
 --------------------------------------------------------------------------
@@ -44,6 +44,11 @@ HTTP 200
                       "anio_publicacion":  1961
                   },
                   {
+                      "libro_id":  29,
+                      "titulo":  "Rayuela",
+                      "anio_publicacion":  1963
+                  },
+                  {
                       "libro_id":  6,
                       "titulo":  "Rayuela",
                       "anio_publicacion":  1963
@@ -84,32 +89,17 @@ HTTP 200
                       "anio_publicacion":  1990
                   },
                   {
+                      "libro_id":  28,
+                      "titulo":  "Libro de prueba tecnica",
+                      "anio_publicacion":  1995
+                  },
+                  {
                       "libro_id":  23,
                       "titulo":  "Libro de prueba tecnica",
                       "anio_publicacion":  1995
                   },
                   {
-                      "libro_id":  22,
-                      "titulo":  "Libro creado por el test",
-                      "anio_publicacion":  1997
-                  },
-                  {
-                      "libro_id":  24,
-                      "titulo":  "Libro creado por el test",
-                      "anio_publicacion":  1997
-                  },
-                  {
-                      "libro_id":  25,
-                      "titulo":  "Libro creado por el test",
-                      "anio_publicacion":  1997
-                  },
-                  {
-                      "libro_id":  26,
-                      "titulo":  "Libro creado por el test",
-                      "anio_publicacion":  1997
-                  },
-                  {
-                      "libro_id":  27,
+                      "libro_id":  33,
                       "titulo":  "Libro creado por el test",
                       "anio_publicacion":  1997
                   },
@@ -137,9 +127,49 @@ HTTP 200
                       "libro_id":  21,
                       "titulo":  "Libro creado por el test",
                       "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  22,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  24,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  25,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  26,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  27,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  30,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  31,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  32,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
                   }
               ],
-    "Count":  26
+    "Count":  32
 }
 
 --------------------------------------------------------------------------
@@ -148,12 +178,6 @@ HTTP 200
 HTTP 200
 {
     "value":  [
-                  {
-                      "autor_id":  1,
-                      "nombre":  "Gabriel Garcia Marquez",
-                      "libro_id":  1,
-                      "titulo":  "Cien anos de soledad"
-                  },
                   {
                       "autor_id":  1,
                       "nombre":  "Gabriel Garcia Marquez",
@@ -179,7 +203,7 @@ HTTP 200
                       "titulo":  "Como agua para chocolate"
                   }
               ],
-    "Count":  5
+    "Count":  4
 }
 
 --------------------------------------------------------------------------
@@ -187,7 +211,7 @@ HTTP 200
 --------------------------------------------------------------------------
 HTTP 200
 {
-    "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInVuaXF1ZV9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJhZG1pbiIsImp0aSI6IjQxODgzZmYxLTBhZjctNDdmMS04YTMyLTNlZmVkYmNmMjgzYyIsIm5iZiI6MTc5NjkxNzE0MCwiZXhwIjoxNzk2OTIwNzQwLCJpc3MiOiJCaWJsaW90ZWNhRmVycmVyYXMiLCJhdWQiOiJCaWJsaW90ZWNhRmVycmVyYXNDbGllbnRlcyJ9.zXV9NI_kIyIsWzhfV9hl6wpqcs_VhxQCC1UAL5ewC1A",
+    "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImFkbWluIiwianRpIjoiMjA4NjgzODUtNGE1ZC00OTZhLTljMzktNzI3Y2YzN2Y5NGQ3IiwibmJmIjoxNzk2OTIyMDQ5LCJleHAiOjE3OTY5MjU2NDksImlzcyI6IkJpYmxpb3RlY2FGZXJyZXJhcyIsImF1ZCI6IkJpYmxpb3RlY2FGZXJyZXJhc0NsaWVudGVzIn0.wGbYp8oexQRsb_nnYJu0N-FqLIUNVmbKgABy3h2tUKg",
     "rol":  "admin",
     "expira_en_minutos":  60,
     "endpoints_protegidos":  [
@@ -202,7 +226,11 @@ HTTP 200
 --------------------------------------------------------------------------
 HTTP 401
 {
-    "mensaje":  "Credenciales no validas"
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+    "title":  "No autorizado",
+    "status":  401,
+    "detail":  "Credenciales no validas",
+    "traceId":  "00-0f305a4b3fca2ea7fdd55f6f703ffb0e-62d3bdb113f442b7-00"
 }
 
 --------------------------------------------------------------------------
@@ -215,7 +243,11 @@ HTTP 401
 --------------------------------------------------------------------------
 HTTP 404
 {
-    "mensaje":  "No existe ningun autor con autor_id = 999"
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title":  "No encontrado",
+    "status":  404,
+    "detail":  "No existe ningun autor con autor_id = 999",
+    "traceId":  "00-93ef56e55d6153d64071795abb315b5b-802a38816204fbaf-00"
 }
 
 --------------------------------------------------------------------------
@@ -235,7 +267,7 @@ HTTP 400
                                             "El anio_publicacion debe estar entre 1400 y 2100"
                                         ]
                },
-    "traceId":  "00-8ed45808d488d857c1769e2026683808-ddcbef6a6c1b0820-00"
+    "traceId":  "00-13ee4bcdf00732ee30bf1cd53ee83311-1d155a0680b7d7fa-00"
 }
 
 --------------------------------------------------------------------------
@@ -243,7 +275,7 @@ HTTP 400
 --------------------------------------------------------------------------
 HTTP 201
 {
-    "libro_id":  28,
+    "libro_id":  34,
     "titulo":  "Libro de prueba tecnica",
     "autor_id":  1,
     "autor":  "Gabriel Garcia Marquez",
@@ -256,7 +288,11 @@ HTTP 201
 --------------------------------------------------------------------------
 HTTP 404
 {
-    "mensaje":  "No existe ningun prestamo con prestamo_id = 9999"
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title":  "No encontrado",
+    "status":  404,
+    "detail":  "No existe ningun prestamo con prestamo_id = 9999",
+    "traceId":  "00-97ce4595c610a04ba1b98d5bfe15d9bd-f477078561dbcd89-00"
 }
 
 --------------------------------------------------------------------------
@@ -264,7 +300,11 @@ HTTP 404
 --------------------------------------------------------------------------
 HTTP 404
 {
-    "mensaje":  "No existe ningun prestamo con prestamo_id = 9999"
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title":  "No encontrado",
+    "status":  404,
+    "detail":  "No existe ningun prestamo con prestamo_id = 9999",
+    "traceId":  "00-a0696098d5519738d0991f2027af1ca1-732c5e3ad6cea352-00"
 }
 
 --------------------------------------------------------------------------

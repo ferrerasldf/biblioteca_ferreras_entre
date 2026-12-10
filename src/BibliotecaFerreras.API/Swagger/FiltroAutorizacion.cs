@@ -9,10 +9,10 @@ namespace BibliotecaFerreras.API.Swagger;
 /// 401/403 si no los han declarado a mano. Sin esto, el candado no aparece
 /// y no se distingue que esta protegido y que no.
 ///
-/// Ojo con Microsoft.OpenApi 2.x (Swashbuckle 10): los tipos estan en el
-/// namespace raiz "Microsoft.OpenApi" (ya no existe "Microsoft.OpenApi.Models")
-/// y las referencias se hacen con OpenApiSecuritySchemeReference en vez de
-/// OpenApiReference.
+/// Ojo con Microsoft.OpenApi 3.x (Swashbuckle 11): los tipos estan en el
+/// namespace raiz "Microsoft.OpenApi" (no existe "Microsoft.OpenApi.Models"),
+/// las referencias se hacen con OpenApiSecuritySchemeReference en vez de
+/// OpenApiReference, y tanto Document como Responses son nullable.
 /// </summary>
 public class FiltroAutorizacion : IOperationFilter
 {
@@ -26,13 +26,20 @@ public class FiltroAutorizacion : IOperationFilter
         if (autoriza is null)
             return;
 
+        // Document es nullable en Microsoft.OpenApi 3.x: en la practica Swashbuckle
+        // siempre lo inyecta, por eso el operador de supresion.
+        var documento = context.Document!;
+
         operation.Security = new List<OpenApiSecurityRequirement>
         {
             new()
             {
-                [new OpenApiSecuritySchemeReference("Bearer", context.Document)] = new List<string>()
+                [new OpenApiSecuritySchemeReference("Bearer", documento)] = new List<string>()
             }
         };
+
+        // Responses es nullable en Microsoft.OpenApi 3.x
+        operation.Responses ??= [];
 
         if (!operation.Responses.ContainsKey("401"))
             operation.Responses["401"] = new OpenApiResponse

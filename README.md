@@ -3,14 +3,12 @@
 API en .NET 10 + PostgreSQL para una librería. CRUD sobre **Autores**, **Libros** y **Préstamos**,
 con JWT, índices optimizados y pruebas unitarias.
 
-| | |
-|---|---|
-| Framework | ASP.NET Core 10 (Web API + controllers) |
-| ORM | Entity Framework Core 10 + Npgsql |
-| Base de datos | PostgreSQL 18 |
-| Auth | JWT con roles `admin` / `usuario` |
-| Tests | xUnit 2.9 + WebApplicationFactory |
-| Documentación | Swagger (Swashbuckle 10) |
+| Framework     | ASP.NET Core 10 (Web API + controllers) |
+| ORM           | Entity Framework Core 10 + Npgsql       |
+| Base de datos | PostgreSQL 18                           |
+| Auth          | JWT con roles `admin` / `usuario`       |
+| Tests         | xUnit 2.9 + WebApplicationFactory       |
+| Documentación | Swagger (Swashbuckle 11, OpenAPI 3.1)        |
 
 ---
 
@@ -78,9 +76,9 @@ curl -X POST http://localhost:5138/auth/login \
 }
 ```
 
-| Usuario | Clave | Rol |
-|---|---|---|
-| `admin` | `admin123` | `admin` → puede escribir |
+| Usuario    | Clave       | Rol                      |
+|-----------|--------------|--------------------------|
+| `admin`   | `admin123`   | `admin` → puede escribir |
 | `usuario` | `usuario123` | `usuario` → solo lectura |
 
 Para usarlo, añade la cabecera:
@@ -101,13 +99,13 @@ Controller  →  Servicio  →  IBaseRepository<T>  →  EF Core  →  PostgreSQ
    └── HTTP: códigos de estado, DTOs, atributos de autorización
 ```
 
-| Proyecto | Contiene | Dependencias |
-|---|---|---|
-| `BibliotecaFerreras.Domain` | Entidades, `IBaseRepository<T>`, DTOs de consulta | ninguna |
-| `BibliotecaFerreras.Application` | Servicios, DTOs de entrada/salida, `Resultado<T>` | Domain |
-| `BibliotecaFerreras.Infrastructure` | `DbContext`, repositorios, migraciones, seed | Domain |
-| `BibliotecaFerreras.API` | Controllers, JWT, Swagger, configuración | Application, Infrastructure |
-| `BibliotecaFerreras.Tests` | Pruebas xUnit | API |
+| Proyecto                            | Contiene                                          | Dependencias                |
+|-------------------------------------|---------------------------------------------------|-----------------------------|
+| `BibliotecaFerreras.Domain`         | Entidades, `IBaseRepository<T>`, DTOs de consulta | ninguna                     |
+| `BibliotecaFerreras.Application`    | Servicios, DTOs de entrada/salida, `Resultado<T>` | Domain                      |
+| `BibliotecaFerreras.Infrastructure` | `DbContext`, repositorios, migraciones, seed      | Domain                      |
+| `BibliotecaFerreras.API`            | Controllers, JWT, Swagger, configuración          | Application, Infrastructure |
+| `BibliotecaFerreras.Tests`          | Pruebas xUnit                                     | API                         |
 
 ### Por qué `IBaseRepository<T>`
 
@@ -159,17 +157,17 @@ que no desaparezcan libros o préstamos sin que el código lo decida.
 
 ## Endpoints
 
-| Método | Ruta | Auth | Códigos |
-|---|---|---|---|
-| GET | `/libros/antes-de-2000?anio=2000` | libre | 200, 400, 500 |
-| GET | `/prestamos/no-devueltos` | libre | 200, 500 |
-| POST | `/libros` | JWT `admin` | 201, 400, 401, 403, 404 |
-| PUT | `/prestamos/{id}` | JWT `admin` | 200, 400, 401, 403, 404 |
-| DELETE | `/prestamos/{id}` | JWT `admin` | 200, 401, 403, 404 |
-| POST | `/auth/login` | libre | 200, 400, 401 |
-| GET | `/libros/populares?meses=6` | libre | 200, 400 |
-| GET | `/libros/buscar?anioDesde&anioHasta&genero&autorId` | libre | 200, 400 |
-| GET | `/prestamos/estadisticas/genero` | libre | 200 |
+| Método | Ruta                                                | Auth        | Códigos                 |
+|--------|-----------------------------------------------------|-------------|-------------------------|
+| GET    | `/libros/antes-de-2000?anio=2000`                   | libre       | 200, 400, 500           |
+| GET    | `/prestamos/no-devueltos`                           | libre       | 200, 500                |
+| POST   | `/libros`                                           | JWT `admin` | 201, 400, 401, 403, 404 |
+| PUT    | `/prestamos/{id}`                                   | JWT `admin` | 200, 400, 401, 403, 404 |
+| DELETE | `/prestamos/{id}`                                   | JWT `admin` | 200, 401, 403, 404      |
+| POST   | `/auth/login`                                       | libre       | 200, 400, 401           |
+| GET    | `/libros/populares?meses=6`                         | libre       | 200, 400                |
+| GET    | `/libros/buscar?anioDesde&anioHasta&genero&autorId` | libre       | 200, 400                |
+| GET    | `/prestamos/estadisticas/genero`                    | libre       | 200                     |
 
 Los tres últimos son los extras del enunciado.
 
@@ -256,10 +254,10 @@ dotnet test
 **15 pruebas, 0 fallos.** Corren contra `biblioteca_ferreras_test`, una base
 aparte creada por el propio test, así que nunca tocan los datos de la demo.
 
-| Grupo | Cubre |
-|---|---|
-| `LibrosAntesDe2000Tests` (6) | 200 con datos, ningún año superado, campos exactos, lista vacía, año no numérico → 400, orden ascendente |
-| `LibrosPostTests` (9) | 201 con token, lectura posterior, autor inexistente → 404, 3 validaciones → 400 con el campo, sin token → 401, rol usuario → 403, token falso → 401 |
+| Grupo                        | Cubre                                                                                                                                               |
+|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| `LibrosAntesDe2000Tests` (6) | 200 con datos, ningún año superado, campos exactos, lista vacía, año no numérico → 400, orden ascendente                                            |
+| `LibrosPostTests` (9)        | 201 con token, lectura posterior, autor inexistente → 404, 3 validaciones → 400 con el campo, sin token → 401, rol usuario → 403, token falso → 401 |
 
 ---
 
@@ -285,10 +283,18 @@ como mucho 10 filas.
 `WHERE` parcial. `Down` lo elimina, así que `dotnet ef database update --rollback`
 funciona.
 
-**JWT con lectura diferida.** `OpcionesJwtBearer` se construye en la primera
-petición, no al arrancar, para que el generador y el validador lean la misma
-clave aunque se añadan fuentes de configuración después (es lo que hace
-`WebApplicationFactory` en los tests).
+**JWT con lectura diferida.** La validación se configura con
+`services.Configure<JwtBearerOptions>("Bearer", ...)` y dentro del lambda se lee
+`configuration.GetSection("Jwt")`. Como el lambda se ejecuta en la primera
+petición y no al arrancar, el generador y el validador leen la misma clave aunque
+se añadan fuentes de configuración después (que es lo que hace
+`WebApplicationFactory` en los tests). Se usa la sobrecarga **con nombre** porque
+sin ella `OptionsFactory` ignora la configuración al no coincidir con el esquema
+`Bearer`.
+
+**Errores con ProblemDetails.** Los 400/404 propios devuelven
+`Problem(title, detail, statusCode)` en vez de un objeto anónimo, para que la
+respuesta coincida con lo que declara Swagger.
 
 ---
 

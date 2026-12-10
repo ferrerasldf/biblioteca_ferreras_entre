@@ -21,8 +21,7 @@ public static class DependencyInjection
         services.AddDbContext<BibliotecaContext>(options =>
             options.UseNpgsql(connectionString));
 
-        // Registro por transitorios: cada request recibe su propio contexto.
-        services.AddScoped<IBaseRepository<Domain.Entities.Autor>, AutorRepository>();
+        // Scoped: el contexto y los repositorios comparten la misma peticion.
         services.AddScoped<IAutorRepository, AutorRepository>();
         services.AddScoped<ILibroRepository, LibroRepository>();
         services.AddScoped<IPrestamoRepository, PrestamoRepository>();

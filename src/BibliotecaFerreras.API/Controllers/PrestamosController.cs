@@ -58,9 +58,9 @@ public class PrestamosController : ControllerBase
 
         if (!resultado.Correcto)
         {
-            if (resultado.CodigoHttp == 404)
-                return NotFound(new { mensaje = resultado.Error });
-            return BadRequest(new { mensaje = resultado.Error });
+            return resultado.CodigoHttp == 404
+                ? Problem(title: "No encontrado", detail: resultado.Error, statusCode: 404)
+                : Problem(title: "Datos invalidos", detail: resultado.Error, statusCode: 400);
         }
 
         return Ok(resultado.Valor);
@@ -81,11 +81,11 @@ public class PrestamosController : ControllerBase
 
         if (!resultado.Correcto)
         {
-            if (resultado.CodigoHttp == 404)
-                return NotFound(new { mensaje = resultado.Error });
-            return BadRequest(new { mensaje = resultado.Error });
+            return resultado.CodigoHttp == 404
+                ? Problem(title: "No encontrado", detail: resultado.Error, statusCode: 404)
+                : Problem(title: "Datos invalidos", detail: resultado.Error, statusCode: 400);
         }
 
-        return Ok(new { mensaje = $"Préstamo {id} eliminado correctamente" });
+        return Ok(new { mensaje = $"Prestamo {id} eliminado correctamente" });
     }
 }

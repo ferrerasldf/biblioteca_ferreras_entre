@@ -19,6 +19,8 @@ public class BaseRepository<T> : IBaseRepository<T> where T : class
         _dbSet = context.Set<T>();
     }
 
+    // FindAsync devuelve la entidad trackeada, que es lo que quieren los
+    // servicios que luego la modifican (PUT/DELETE).
     public virtual async Task<T?> GetByIdAsync(int id) =>
         await _dbSet.FindAsync(id);
 
@@ -28,18 +30,14 @@ public class BaseRepository<T> : IBaseRepository<T> where T : class
     public virtual async Task AddAsync(T entity) =>
         await _dbSet.AddAsync(entity);
 
-    // Update solo marca la entidad como modificada; el guardado lo hace SaveChangesAsync.
-    public virtual void Update(T entity) => _dbSet.Update(entity);
-
-    Task IBaseRepository<T>.UpdateAsync(T entity)
+    // Solo marcan la entidad; el guardado lo decide el servicio con SaveChangesAsync.
+    public virtual Task UpdateAsync(T entity)
     {
         _dbSet.Update(entity);
         return Task.CompletedTask;
     }
 
-    public virtual void Delete(T entity) => _dbSet.Remove(entity);
-
-    Task IBaseRepository<T>.DeleteAsync(T entity)
+    public virtual Task DeleteAsync(T entity)
     {
         _dbSet.Remove(entity);
         return Task.CompletedTask;
