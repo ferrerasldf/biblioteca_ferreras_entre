@@ -2,6 +2,7 @@ using BibliotecaFerreras.API.Auth;
 using BibliotecaFerreras.API.Swagger;
 using BibliotecaFerreras.Infrastructure;
 using BibliotecaFerreras.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi;
 
@@ -75,10 +76,13 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Datos de prueba (autores, libros y préstamos) si la base está vacía
+// Migraciones pendientes + datos de prueba (idempotente).
+// Se hace aqui, justo despues de construir la app, para que valga tanto en
+// produccion como en los tests (WebApplicationFactory ejecuta este tramo).
 using (var scope = app.Services.CreateScope())
 {
     var contexto = scope.ServiceProvider.GetRequiredService<BibliotecaContext>();
+    await contexto.Database.MigrateAsync();
     await SeedDatos.SembrarAsync(contexto);
 }
 

@@ -1,5 +1,5 @@
 PRUEBAS DE ENDPOINTS - Biblioteca Ferreras API
-Fecha: 2026-12-10 11:22:10
+Fecha: 2026-12-10 11:39:00
 URL base: http://localhost:5138
 
 --------------------------------------------------------------------------
@@ -84,12 +84,32 @@ HTTP 200
                       "anio_publicacion":  1990
                   },
                   {
-                      "libro_id":  21,
+                      "libro_id":  23,
+                      "titulo":  "Libro de prueba tecnica",
+                      "anio_publicacion":  1995
+                  },
+                  {
+                      "libro_id":  22,
                       "titulo":  "Libro creado por el test",
                       "anio_publicacion":  1997
                   },
                   {
-                      "libro_id":  22,
+                      "libro_id":  24,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  25,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  26,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  27,
                       "titulo":  "Libro creado por el test",
                       "anio_publicacion":  1997
                   },
@@ -112,9 +132,14 @@ HTTP 200
                       "libro_id":  20,
                       "titulo":  "Libro creado por el test",
                       "anio_publicacion":  1997
+                  },
+                  {
+                      "libro_id":  21,
+                      "titulo":  "Libro creado por el test",
+                      "anio_publicacion":  1997
                   }
               ],
-    "Count":  21
+    "Count":  26
 }
 
 --------------------------------------------------------------------------
@@ -162,7 +187,7 @@ HTTP 200
 --------------------------------------------------------------------------
 HTTP 200
 {
-    "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInVuaXF1ZV9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJhZG1pbiIsImp0aSI6IjE3OWJkM2E5LTBiZWItNDJiYi1iOWRhLWE2YzVlOTc1MjcwMiIsIm5iZiI6MTc5NjkxNjEzMSwiZXhwIjoxNzk2OTE5NzMxLCJpc3MiOiJCaWJsaW90ZWNhRmVycmVyYXMiLCJhdWQiOiJCaWJsaW90ZWNhRmVycmVyYXNDbGllbnRlcyJ9.5rLPIjUuM0voGYRjbF-9dOy8FKw8lnGE5zB6icmnkN0",
+    "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInVuaXF1ZV9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJhZG1pbiIsImp0aSI6IjQxODgzZmYxLTBhZjctNDdmMS04YTMyLTNlZmVkYmNmMjgzYyIsIm5iZiI6MTc5NjkxNzE0MCwiZXhwIjoxNzk2OTIwNzQwLCJpc3MiOiJCaWJsaW90ZWNhRmVycmVyYXMiLCJhdWQiOiJCaWJsaW90ZWNhRmVycmVyYXNDbGllbnRlcyJ9.zXV9NI_kIyIsWzhfV9hl6wpqcs_VhxQCC1UAL5ewC1A",
     "rol":  "admin",
     "expira_en_minutos":  60,
     "endpoints_protegidos":  [
@@ -210,7 +235,7 @@ HTTP 400
                                             "El anio_publicacion debe estar entre 1400 y 2100"
                                         ]
                },
-    "traceId":  "00-cd4befdf0c1f90477b4275b8678209c8-1020d670adabfd62-00"
+    "traceId":  "00-8ed45808d488d857c1769e2026683808-ddcbef6a6c1b0820-00"
 }
 
 --------------------------------------------------------------------------
@@ -218,7 +243,7 @@ HTTP 400
 --------------------------------------------------------------------------
 HTTP 201
 {
-    "libro_id":  23,
+    "libro_id":  28,
     "titulo":  "Libro de prueba tecnica",
     "autor_id":  1,
     "autor":  "Gabriel Garcia Marquez",
@@ -396,7 +421,55 @@ HTTP 200
                       "genero":  "Novela"
                   },
                   {
+                      "libro_id":  27,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
                       "libro_id":  22,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  24,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  25,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  26,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  17,
+                      "titulo":  "Libro creado por el test",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1997,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  18,
                       "titulo":  "Libro creado por el test",
                       "autor_id":  1,
                       "autor":  "Gabriel Garcia Marquez",
@@ -428,23 +501,15 @@ HTTP 200
                       "genero":  "Novela"
                   },
                   {
-                      "libro_id":  17,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  18,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
                       "libro_id":  23,
+                      "titulo":  "Libro de prueba tecnica",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1995,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  28,
                       "titulo":  "Libro de prueba tecnica",
                       "autor_id":  1,
                       "autor":  "Gabriel Garcia Marquez",
@@ -468,7 +533,7 @@ HTTP 200
                       "genero":  "Novela"
                   }
               ],
-    "Count":  16
+    "Count":  21
 }
 
 --------------------------------------------------------------------------
@@ -484,7 +549,7 @@ HTTP 400
                                 "The value \u00271999\u0027; DROP TABLE Libros;--\u0027 is not valid."
                             ]
                },
-    "traceId":  "00-dcfdf6cb138dd703934997a58895ac04-0cfe880fa5741b9f-00"
+    "traceId":  "00-a7b8a15158a52ad3d27402e786d03b92-f82e8a8892194c58-00"
 }
 
 ==========================================================================
