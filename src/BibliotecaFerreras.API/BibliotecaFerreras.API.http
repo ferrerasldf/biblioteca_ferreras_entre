@@ -1,6 +1,59 @@
 @BibliotecaFerreras.API_HostAddress = http://localhost:5138
 
-GET {{BibliotecaFerreras.API_HostAddress}}/weatherforecast/
-Accept: application/json
+### Portada (version implementada)
+GET {{BibliotecaFerreras.API_HostAddress}}/
 
-###
+### Swagger
+GET {{BibliotecaFerreras.API_HostAddress}}/swagger/v1/swagger.json
+
+### Login y obtencion del JWT
+POST {{BibliotecaFerreras.API_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "usuario": "admin",
+  "clave": "admin123"
+}
+
+### Libros anteriores al ano indicado
+GET {{BibliotecaFerreras.API_HostAddress}}/libros/antes-de-2000?anio=2000
+
+### Prestamos todavia no devueltos
+GET {{BibliotecaFerreras.API_HostAddress}}/prestamos/no-devueltos
+
+### Libros populares (extra)
+GET {{BibliotecaFerreras.API_HostAddress}}/libros/populares?meses=6
+
+### Consulta combinada por anio, genero y autor (extra)
+GET {{BibliotecaFerreras.API_HostAddress}}/libros/buscar?genero=Novela&anioDesde=1900
+
+### Estadistica de prestamos por genero (extra)
+GET {{BibliotecaFerreras.API_HostAddress}}/prestamos/estadisticas/genero
+
+### Crear libro - REQUIERE JWT con rol admin
+# Pegar el token devuelto por el login en la variable
+@token = pega_aqui_el_token
+
+POST {{BibliotecaFerreras.API_HostAddress}}/libros
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Libro de prueba",
+  "autor_id": 1,
+  "anio_publicacion": 1995,
+  "genero": "Novela"
+}
+
+### Devolver un prestamo - REQUIERE JWT con rol admin
+PUT {{BibliotecaFerreras.API_HostAddress}}/prestamos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fecha_devolucion": "2026-12-10"
+}
+
+### Eliminar un prestamo - REQUIERE JWT con rol admin
+DELETE {{BibliotecaFerreras.API_HostAddress}}/prestamos/1
+Authorization: Bearer {{token}}
