@@ -1,0 +1,21 @@
+## .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+
+## Entorno: la cadena de conexión y la clave JWT NUNCA se suben
+appsettings.Development.json
+appsettings.Production.json
+secrets.json
+
+## Logs y temporales
+logs/
+*.log
+TestResults/
+coverage*
+
+## Capturas (se suben al final, ver README)
+# capturas/

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BibliotecaFerreras.API/BibliotecaFerreras.API.csproj" />
+    <Project Path="src/BibliotecaFerreras.Application/BibliotecaFerreras.Application.csproj" />
+    <Project Path="src/BibliotecaFerreras.Domain/BibliotecaFerreras.Domain.csproj" />
+    <Project Path="src/BibliotecaFerreras.Infrastructure/BibliotecaFerreras.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BibliotecaFerreras.Tests/BibliotecaFerreras.Tests.csproj" />
+  </Folder>
+</Solution>
