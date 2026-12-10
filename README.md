@@ -55,6 +55,7 @@ de prueba (6 autores, 15 libros, 12 préstamos) **solo si las tablas están vac�
 dotnet run --project src/BibliotecaFerreras.API
 ```
 
+- Portada: <http://localhost:5138/> (indica que está implementada la v1)
 - Swagger: <http://localhost:5138/swagger>
 - OpenAPI: <http://localhost:5138/swagger/v1/swagger.json>
 
@@ -159,11 +160,12 @@ que no desaparezcan libros o préstamos sin que el código lo decida.
 
 | Método | Ruta                                                | Auth        | Códigos                 |
 |--------|-----------------------------------------------------|-------------|-------------------------|
+| GET    | `/`                                                 | libre       | 200 (HTML, portada)     |
 | GET    | `/libros/antes-de-2000?anio=2000`                   | libre       | 200, 400, 500           |
 | GET    | `/prestamos/no-devueltos`                           | libre       | 200, 500                |
 | POST   | `/libros`                                           | JWT `admin` | 201, 400, 401, 403, 404 |
 | PUT    | `/prestamos/{id}`                                   | JWT `admin` | 200, 400, 401, 403, 404 |
-| DELETE | `/prestamos/{id}`                                   | JWT `admin` | 200, 401, 403, 404      |
+| DELETE | `/prestamos/{id}`                                   | JWT `admin` | 200, 400, 401, 403, 404 |
 | POST   | `/auth/login`                                       | libre       | 200, 400, 401           |
 | GET    | `/libros/populares?meses=6`                         | libre       | 200, 400                |
 | GET    | `/libros/buscar?anioDesde&anioHasta&genero&autorId` | libre       | 200, 400                |
@@ -295,6 +297,11 @@ sin ella `OptionsFactory` ignora la configuración al no coincidir con el esquem
 **Errores con ProblemDetails.** Los 400/404 propios devuelven
 `Problem(title, detail, statusCode)` en vez de un objeto anónimo, para que la
 respuesta coincida con lo que declara Swagger.
+
+**`EF.IsDesignTime` en el arranque.** El bloque que migra y siembra va envuelto
+en `if (!EF.IsDesignTime)`. Sin esa guarda, `dotnet ef migrations add` ejecutaría
+`MigrateAsync` mientras diseña el esquema: EF Core lo desaconseja expresamente
+porque las herramientas de diseño ya se encargan de aplicar el esquema.
 
 ---
 
