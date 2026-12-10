@@ -11,28 +11,8 @@ HTTP 200
                       "total_prestamos":  2
                   },
                   {
-                      "libro_id":  11,
-                      "titulo":  "Pedro Paramo",
-                      "total_prestamos":  1
-                  },
-                  {
-                      "libro_id":  8,
-                      "titulo":  "La ciudad y los perros",
-                      "total_prestamos":  1
-                  },
-                  {
-                      "libro_id":  9,
-                      "titulo":  "La fiesta del chivo",
-                      "total_prestamos":  1
-                  },
-                  {
-                      "libro_id":  7,
-                      "titulo":  "Ficciones",
-                      "total_prestamos":  1
-                  },
-                  {
-                      "libro_id":  10,
-                      "titulo":  "Como agua para chocolate",
+                      "libro_id":  3,
+                      "titulo":  "El tunel",
                       "total_prestamos":  1
                   },
                   {
@@ -41,18 +21,38 @@ HTTP 200
                       "total_prestamos":  1
                   },
                   {
-                      "libro_id":  2,
-                      "titulo":  "El amor en los tiempos del colera",
-                      "total_prestamos":  1
-                  },
-                  {
                       "libro_id":  4,
                       "titulo":  "Don Quijote de la Mancha",
                       "total_prestamos":  1
                   },
                   {
-                      "libro_id":  3,
-                      "titulo":  "El tunel",
+                      "libro_id":  10,
+                      "titulo":  "Como agua para chocolate",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  6,
+                      "titulo":  "Rayuela",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  2,
+                      "titulo":  "El amor en los tiempos del colera",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  7,
+                      "titulo":  "Ficciones",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  9,
+                      "titulo":  "La fiesta del chivo",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  8,
+                      "titulo":  "La ciudad y los perros",
                       "total_prestamos":  1
                   }
               ],
@@ -67,7 +67,7 @@ HTTP 200
     "value":  [
                   {
                       "genero":  "Novela",
-                      "total_prestamos":  8
+                      "total_prestamos":  7
                   },
                   {
                       "genero":  "Realismo magico",
@@ -148,135 +148,15 @@ HTTP 200
                       "genero":  "Novela"
                   },
                   {
-                      "libro_id":  33,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  25,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  26,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  27,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  30,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  31,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  32,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
+                      "libro_id":  16,
+                      "titulo":  "Libro de prueba positiva",
+                      "autor_id":  2,
+                      "autor":  "Miguel de Cervantes",
+                      "anio_publicacion":  1974,
                       "genero":  "Novela"
                   },
                   {
                       "libro_id":  17,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  18,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  19,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  20,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  21,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  22,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  24,
-                      "titulo":  "Libro creado por el test",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1997,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  23,
-                      "titulo":  "Libro de prueba tecnica",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1995,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  28,
-                      "titulo":  "Libro de prueba tecnica",
-                      "autor_id":  1,
-                      "autor":  "Gabriel Garcia Marquez",
-                      "anio_publicacion":  1995,
-                      "genero":  "Novela"
-                  },
-                  {
-                      "libro_id":  34,
                       "titulo":  "Libro de prueba tecnica",
                       "autor_id":  1,
                       "autor":  "Gabriel Garcia Marquez",
@@ -292,14 +172,6 @@ HTTP 200
                       "genero":  "Novela"
                   },
                   {
-                      "libro_id":  29,
-                      "titulo":  "Rayuela",
-                      "autor_id":  3,
-                      "autor":  "Julio Cortazar",
-                      "anio_publicacion":  1963,
-                      "genero":  "Novela"
-                  },
-                  {
                       "libro_id":  6,
                       "titulo":  "Rayuela",
                       "autor_id":  3,
@@ -308,7 +180,7 @@ HTTP 200
                       "genero":  "Novela"
                   }
               ],
-    "Count":  27
+    "Count":  11
 }
 
 --------------------------------------------------------------------------
@@ -324,7 +196,7 @@ HTTP 400
                                 "The value \u00271999\u0027; DROP TABLE Libros;--\u0027 is not valid."
                             ]
                },
-    "traceId":  "00-498c39948754fc41f36db74de20e46d9-ae7ccea0f93b4fa7-00"
+    "traceId":  "00-a044fc6b9d8de8c103dbdc32755bfb8f-0ebfa4571699e325-00"
 }
 
 ==========================================================================

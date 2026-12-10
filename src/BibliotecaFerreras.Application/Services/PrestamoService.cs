@@ -37,7 +37,17 @@ public class PrestamoService : IPrestamoService
             return Resultado<PrestamoDto>.Fallo(
                 "La fecha_devolucion no puede ser anterior a la fecha_prestamo", 400);
 
-        prestamo.FechaDevolucion = dto.FechaDevolucion;
+        // Npgsql solo admite DateTime UTC en columnas timestamptz. Si el cliente
+        // manda solo la fecha ("2026-12-10"), System.Text.Json la entrega con
+        // Kind=Unspecified y la escritura reventaria con un 500.
+        var devolucion = dto.FechaDevolucion.Kind switch
+        {
+            DateTimeKind.Utc => dto.FechaDevolucion,
+            DateTimeKind.Local => dto.FechaDevolucion.ToUniversalTime(),
+            _ => DateTime.SpecifyKind(dto.FechaDevolucion, DateTimeKind.Utc)
+        };
+
+        prestamo.FechaDevolucion = devolucion;
 
         await _prestamos.UpdateAsync(prestamo);
         await _prestamos.SaveChangesAsync();

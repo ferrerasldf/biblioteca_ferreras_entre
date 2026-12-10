@@ -2,21 +2,24 @@ PS F:\Proyectos\biblioteca_ferreras_entre> dotnet test
 
 Test run for F:\Proyectos\biblioteca_ferreras_entre\tests\BibliotecaFerreras.Tests\bin\Debug\net10.0\BibliotecaFerreras.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
-  Passed BibliotecaFerreras.Tests.LibrosPostTests.Autor_inexistente_devuelve_404 [290 ms]
-  Passed BibliotecaFerreras.Tests.LibrosPostTests.Token_falso_devuelve_401 [9 ms]
-  Passed BibliotecaFerreras.Tests.LibrosPostTests.Sin_token_devuelve_401 [2 ms]
-  Passed BibliotecaFerreras.Tests.LibrosPostTests.Datos_invalidos_devuelven_400_con_el_campo_que_falla(cuerpo: "{\"titulo\":\"Sin autor\",\"autor_id\":0,\"anio_pu"??????, campo: "autor_id") [25 ms]
-  Passed BibliotecaFerreras.Tests.LibrosPostTests.Datos_invalidos_devuelven_400_con_el_campo_que_falla(cuerpo: "{\"titulo\":\"\",\"autor_id\":1,\"anio_publicacion"??????, campo: "titulo") [4 ms]
-  Passed BibliotecaFerreras.Tests.LibrosPostTests.Datos_invalidos_devuelven_400_con_el_campo_que_falla(cuerpo: "{\"titulo\":\"Sin anio\",\"autor_id\":1,\"anio_pub"??????, campo: "anio_publicacion") [2 ms]
-  Passed BibliotecaFerreras.Tests.LibrosPostTests.Con_rol_de_usuario_regular_devuelve_403 [3 ms]
-  Passed BibliotecaFerreras.Tests.LibrosPostTests.El_libro_creado_se_puede_leer_despues [81 ms]
-  Passed BibliotecaFerreras.Tests.LibrosPostTests.Con_token_de_admin_devuelve_201_y_el_libro_creado [8 ms]
+  Passed BibliotecaFerreras.Tests.PrestamosPutTests.Con_fecha_anterior_al_prestamo_devuelve_400 [1 s]
+  Passed BibliotecaFerreras.Tests.PrestamosPutTests.Con_fecha_valida_devuelve_200_y_la_actualiza [77 ms]
+  Passed BibliotecaFerreras.Tests.PrestamosPutTests.Prestamo_inexistente_devuelve_404 [6 ms]
+  Passed BibliotecaFerreras.Tests.LibrosPostTests.Autor_inexistente_devuelve_404 [25 ms]
+  Passed BibliotecaFerreras.Tests.LibrosPostTests.Token_falso_devuelve_401 [6 ms]
+  Passed BibliotecaFerreras.Tests.LibrosPostTests.Sin_token_devuelve_401 [1 ms]
+  Passed BibliotecaFerreras.Tests.LibrosPostTests.Datos_invalidos_devuelven_400_con_el_campo_que_falla(cuerpo: "{\"titulo\":\"Sin autor\",\"autor_id\":0,\"anio_pu"??????, campo: "autor_id") [6 ms]
+  Passed BibliotecaFerreras.Tests.LibrosPostTests.Datos_invalidos_devuelven_400_con_el_campo_que_falla(cuerpo: "{\"titulo\":\"\",\"autor_id\":1,\"anio_publicacion"??????, campo: "titulo") [3 ms]
+  Passed BibliotecaFerreras.Tests.LibrosPostTests.Datos_invalidos_devuelven_400_con_el_campo_que_falla(cuerpo: "{\"titulo\":\"Sin anio\",\"autor_id\":1,\"anio_pub"??????, campo: "anio_publicacion") [1 ms]
+  Passed BibliotecaFerreras.Tests.LibrosPostTests.Con_rol_de_usuario_regular_devuelve_403 [2 ms]
+  Passed BibliotecaFerreras.Tests.LibrosPostTests.El_libro_creado_se_puede_leer_despues [76 ms]
+  Passed BibliotecaFerreras.Tests.LibrosPostTests.Con_token_de_admin_devuelve_201_y_el_libro_creado [5 ms]
   Passed BibliotecaFerreras.Tests.LibrosAntesDe2000Tests.Los_libros_vienen_ordenados_por_ano [13 ms]
   Passed BibliotecaFerreras.Tests.LibrosAntesDe2000Tests.La_respuesta_solo_contiene_libro_id_titulo_y_anio [5 ms]
   Passed BibliotecaFerreras.Tests.LibrosAntesDe2000Tests.Anio_no_numerico_devuelve_400 [2 ms]
   Passed BibliotecaFerreras.Tests.LibrosAntesDe2000Tests.Devuelve_200_con_los_libros_anteriores_al_ano [5 ms]
-  Passed BibliotecaFerreras.Tests.LibrosAntesDe2000Tests.Respuesta_vacia_si_ningun_libro_es_anterior_al_ano [3 ms]
-  Passed BibliotecaFerreras.Tests.LibrosAntesDe2000Tests.Ningun_libro_supera_el_ano_indicado [3 ms]
+  Passed BibliotecaFerreras.Tests.LibrosAntesDe2000Tests.Respuesta_vacia_si_ningun_libro_es_anterior_al_ano [2 ms]
+  Passed BibliotecaFerreras.Tests.LibrosAntesDe2000Tests.Ningun_libro_supera_el_ano_indicado [2 ms]
 Test Run Successful.
 
-Resumen: 15 pruebas, 0 fallos (GET /libros/antes-de-2000 y POST /libros)
+Resumen: 18 pruebas, 0 fallos (GET /libros/antes-de-2000, POST /libros y PUT /prestamos/{id})

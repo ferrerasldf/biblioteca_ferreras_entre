@@ -1,0 +1,234 @@
+RESPUESTAS REALES DE LOS ENDPOINTS - Biblioteca Ferreras API
+Fecha: 2026-12-10 14:42:40   URL: http://localhost:5138
+
+============================================================================
+  RESPUESTAS POSITIVAS  (200 y 201)
+============================================================================
+
+> GET /libros/antes-de-2000   -> HTTP 200   [OK]
+{
+    "value":  [
+                  {
+                      "libro_id":  4,
+                      "titulo":  "Don Quijote de la Mancha",
+                      "anio_publicacion":  1605
+                  },
+                  {
+                      "libro_id":  7,
+                      "titulo":  "Ficciones",
+                      "anio_publicacion":  1944
+                  },
+                  {
+                      "libro_id":  3,
+                      "titulo":  "El tunel",
+                      "anio_publicacion":  1948
+                  },
+                  {
+                      "libro_id":  15,
+                      "titulo":  "El Aleph",
+                      "anio_publicacion":  1949
+                  },
+                  {
+                      "libro_id":  11,
+                      "titulo":  "Pedro Paramo",
+                      "anio_publicacion":  1955
+                  },
+                  {
+                      "libro_id":  14,
+                      "titulo":  "La tregua",
+                      "anio_publicacion":  1960
+                  },
+                  {
+                      "libro_id":  12,
+                      "titulo":  "El coronel no tiene quien le escriba",
+                      "anio_publicacion":  1961
+                  },
+                  {
+                      "libro_id":  8,
+                      "titulo":  "La ciudad y los perros",
+                      "anio_publicacion":  1963
+                  },
+                  {
+                      "libro_id":  6,
+                      "titulo":  "Rayuela",
+                      "anio_publicacion":  1963
+                  },
+                  {
+                      "libro_id":  1,
+                      "titulo":  "Cien anos de soledad",
+                      "anio_publicacion":  1967
+                  },
+                  {
+                      "libro_id":  16,
+                      "titulo":  "Libro de prueba positiva",
+                      "anio_publicacion":  1974
+                  },
+                  {
+                      "libro_id":  13,
+                      "titulo":  "Cronica de una muerte anunciada",
+                      "anio_publicacion":  1981
+                  },
+                  {
+                      "libro_id":  5,
+                      "titulo":  "La casa de los espiritus",
+                      "anio_publicacion":  1982
+                  },
+                  {
+                      "libro_id":  2,
+                      "titulo":  "El amor en los tiempos del colera",
+                      "anio_publicacion":  1985
+                  },
+                  {
+                      "libro_id":  10,
+                      "titulo":  "Como agua para chocolate",
+                      "anio_publicacion":  1989
+                  },
+                  {
+                      "libro_id":  17,
+                      "titulo":  "Libro de prueba tecnica",
+                      "anio_publicacion":  1995
+                  }
+              ],
+    "Count":  16
+}
+
+> GET /prestamos/no-devueltos   -> HTTP 200   [OK]
+{
+    "value":  [
+                  {
+                      "autor_id":  1,
+                      "nombre":  "Gabriel Garcia Marquez",
+                      "libro_id":  1,
+                      "titulo":  "Cien anos de soledad"
+                  },
+                  {
+                      "autor_id":  2,
+                      "nombre":  "Miguel de Cervantes",
+                      "libro_id":  4,
+                      "titulo":  "Don Quijote de la Mancha"
+                  },
+                  {
+                      "autor_id":  3,
+                      "nombre":  "Julio Cortazar",
+                      "libro_id":  6,
+                      "titulo":  "Rayuela"
+                  },
+                  {
+                      "autor_id":  6,
+                      "nombre":  "Laura Esquivel",
+                      "libro_id":  10,
+                      "titulo":  "Como agua para chocolate"
+                  }
+              ],
+    "Count":  4
+}
+
+> POST /auth/login   -> HTTP 200   [OK]
+{
+    "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJhZG1pbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImFkbWluIiwianRpIjoiZjdmZTRkZDItNWIxMi00Y2JjLTk5ZTctMWI3YjUzZTU0NjFiIiwibmJmIjoxNzk2OTI4MTYwLCJleHAiOjE3OTY5MzE3NjAsImlzcyI6IkJpYmxpb3RlY2FGZXJyZXJhcyIsImF1ZCI6IkJpYmxpb3RlY2FGZXJyZXJhc0NsaWVudGVzIn0.8mmLpau-yWIZVA_6lXNpL4OYVCflia0i6FXa7cOBsXI",
+    "rol":  "admin",
+    "expira_en_minutos":  60,
+    "endpoints_protegidos":  [
+                                 "POST /libros",
+                                 "PUT /prestamos/{id}",
+                                 "DELETE /prestamos/{id}"
+                             ]
+}
+
+> POST /libros   -> HTTP 201   [OK]
+{
+    "libro_id":  18,
+    "titulo":  "Libro de prueba positiva",
+    "autor_id":  2,
+    "autor":  "Miguel de Cervantes",
+    "anio_publicacion":  1974,
+    "genero":  "Novela"
+}
+
+> PUT /prestamos/1   -> HTTP 200   [OK]
+{
+    "prestamo_id":  1,
+    "libro_id":  1,
+    "fecha_prestamo":  "2026-11-30T18:40:45.269515Z",
+    "fecha_devolucion":  "2026-12-10T00:00:00Z"
+}
+
+> DELETE /prestamos/12   -> HTTP 404   [OK]
+{
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title":  "No encontrado",
+    "status":  404,
+    "detail":  "No existe ningun prestamo con prestamo_id = 12",
+    "traceId":  "00-5314263fa261806848b3abf738550c51-38b8fbb4ce9fb1bc-00"
+}
+
+============================================================================
+  RESPUESTAS NEGATIVAS  (400, 401, 403, 404)
+============================================================================
+
+> GET /libros/antes-de-2000?anio=1999'%3B%20DROP%20TABLE%20Libros%3B--   -> HTTP 400   [OK]
+{
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title":  "One or more validation errors occurred.",
+    "status":  400,
+    "errors":  {
+                   "anio":  [
+                                "The value \u00271999\u0027; DROP TABLE Libros;--\u0027 is not valid."
+                            ]
+               },
+    "traceId":  "00-4284da6cfb589c6bd46ae3055c1c2474-ff58ef81ac441ddc-00"
+}
+
+> POST /libros   -> HTTP 401   [OK]
+(sin cuerpo: lo genera el middleware de JWT, no el controller)
+
+> POST /libros   -> HTTP 403   [OK]
+(sin cuerpo: lo genera el middleware de JWT, no el controller)
+
+> POST /libros   -> HTTP 404   [OK]
+{
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title":  "No encontrado",
+    "status":  404,
+    "detail":  "No existe ningun autor con autor_id = 999999",
+    "traceId":  "00-6b30e96d0ccda7297edc4dcad9e67194-07cf75f20fd2d2d0-00"
+}
+
+> POST /libros   -> HTTP 400   [OK]
+{
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title":  "One or more validation errors occurred.",
+    "status":  400,
+    "errors":  {
+                   "titulo":  [
+                                  "El titulo es obligatorio",
+                                  "El titulo debe tener entre 1 y 250 caracteres"
+                              ],
+                   "anio_publicacion":  [
+                                            "El anio_publicacion debe estar entre 1400 y 2100"
+                                        ]
+               },
+    "traceId":  "00-aaeea14c8767b56af56cdc9b7ed0c519-efc2bc6e8d9f8675-00"
+}
+
+> PUT /prestamos/9999   -> HTTP 404   [OK]
+{
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title":  "No encontrado",
+    "status":  404,
+    "detail":  "No existe ningun prestamo con prestamo_id = 9999",
+    "traceId":  "00-9d6bed47297b8565db580d31601a33f3-e125ae80aa36f669-00"
+}
+
+> DELETE /prestamos/9999   -> HTTP 404   [OK]
+{
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title":  "No encontrado",
+    "status":  404,
+    "detail":  "No existe ningun prestamo con prestamo_id = 9999",
+    "traceId":  "00-2824cebb7b08739ac8d8036076cdeed1-3a2f99b182a27dc1-00"
+}
+
+============================================================================
+FIN
+============================================================================
