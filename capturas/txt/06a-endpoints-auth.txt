@@ -1,0 +1,213 @@
+PRUEBAS DE ENDPOINTS - Biblioteca Ferreras API
+Fecha: 2026-12-10 10:51:34
+URL base: http://localhost:5138
+
+--------------------------------------------------------------------------
+  GET /libros/antes-de-2000   (esperado 200)
+--------------------------------------------------------------------------
+HTTP 200
+{
+    "value":  [
+                  {
+                      "libro_id":  4,
+                      "titulo":  "Don Quijote de la Mancha",
+                      "anio_publicacion":  1605
+                  },
+                  {
+                      "libro_id":  7,
+                      "titulo":  "Ficciones",
+                      "anio_publicacion":  1944
+                  },
+                  {
+                      "libro_id":  3,
+                      "titulo":  "El tunel",
+                      "anio_publicacion":  1948
+                  },
+                  {
+                      "libro_id":  15,
+                      "titulo":  "El Aleph",
+                      "anio_publicacion":  1949
+                  },
+                  {
+                      "libro_id":  11,
+                      "titulo":  "Pedro Paramo",
+                      "anio_publicacion":  1955
+                  },
+                  {
+                      "libro_id":  14,
+                      "titulo":  "La tregua",
+                      "anio_publicacion":  1960
+                  },
+                  {
+                      "libro_id":  12,
+                      "titulo":  "El coronel no tiene quien le escriba",
+                      "anio_publicacion":  1961
+                  },
+                  {
+                      "libro_id":  8,
+                      "titulo":  "La ciudad y los perros",
+                      "anio_publicacion":  1963
+                  },
+                  {
+                      "libro_id":  6,
+                      "titulo":  "Rayuela",
+                      "anio_publicacion":  1963
+                  },
+                  {
+                      "libro_id":  1,
+                      "titulo":  "Cien anos de soledad",
+                      "anio_publicacion":  1967
+                  },
+                  {
+                      "libro_id":  13,
+                      "titulo":  "Cronica de una muerte anunciada",
+                      "anio_publicacion":  1981
+                  },
+                  {
+                      "libro_id":  5,
+                      "titulo":  "La casa de los espiritus",
+                      "anio_publicacion":  1982
+                  },
+                  {
+                      "libro_id":  2,
+                      "titulo":  "El amor en los tiempos del colera",
+                      "anio_publicacion":  1985
+                  },
+                  {
+                      "libro_id":  10,
+                      "titulo":  "Como agua para chocolate",
+                      "anio_publicacion":  1989
+                  }
+              ],
+    "Count":  14
+}
+
+--------------------------------------------------------------------------
+  GET /prestamos/no-devueltos   (esperado 200)
+--------------------------------------------------------------------------
+HTTP 200
+{
+    "value":  [
+                  {
+                      "autor_id":  1,
+                      "nombre":  "Gabriel Garcia Marquez",
+                      "libro_id":  1,
+                      "titulo":  "Cien anos de soledad"
+                  },
+                  {
+                      "autor_id":  1,
+                      "nombre":  "Gabriel Garcia Marquez",
+                      "libro_id":  1,
+                      "titulo":  "Cien anos de soledad"
+                  },
+                  {
+                      "autor_id":  2,
+                      "nombre":  "Miguel de Cervantes",
+                      "libro_id":  4,
+                      "titulo":  "Don Quijote de la Mancha"
+                  },
+                  {
+                      "autor_id":  3,
+                      "nombre":  "Julio Cortazar",
+                      "libro_id":  6,
+                      "titulo":  "Rayuela"
+                  },
+                  {
+                      "autor_id":  6,
+                      "nombre":  "Laura Esquivel",
+                      "libro_id":  10,
+                      "titulo":  "Como agua para chocolate"
+                  }
+              ],
+    "Count":  5
+}
+
+--------------------------------------------------------------------------
+  POST /auth/login con admin/admin123   (esperado 200)
+--------------------------------------------------------------------------
+HTTP 200
+{
+    "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInVuaXF1ZV9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJhZG1pbiIsImp0aSI6ImIwN2UwNjU0LTg0NjAtNDgyZi1iMGM2LTU3MTk5OTkxMDk5OSIsIm5iZiI6MTc5NjkxNDI5NCwiZXhwIjoxNzk2OTE3ODk0LCJpc3MiOiJCaWJsaW90ZWNhRmVycmVyYXMiLCJhdWQiOiJCaWJsaW90ZWNhRmVycmVyYXNDbGllbnRlcyJ9.T5BEGC7CfbI4T0UgZFB04rht9Hd7SDDWWiDED4GUe8A",
+    "rol":  "admin",
+    "expira_en_minutos":  60,
+    "endpoints_protegidos":  [
+                                 "POST /libros",
+                                 "PUT /prestamos/{id}",
+                                 "DELETE /prestamos/{id}"
+                             ]
+}
+
+--------------------------------------------------------------------------
+  POST /auth/login con clave incorrecta   (esperado 401)
+--------------------------------------------------------------------------
+HTTP 401
+{
+    "mensaje":  "Credenciales no validas"
+}
+
+--------------------------------------------------------------------------
+  POST /libros SIN TOKEN   (esperado 401)
+--------------------------------------------------------------------------
+HTTP 401
+
+--------------------------------------------------------------------------
+  POST /libros con admin, autor_id=999 inexistente   (esperado 404)
+--------------------------------------------------------------------------
+HTTP 404
+{
+    "mensaje":  "No existe ningun autor con autor_id = 999"
+}
+
+--------------------------------------------------------------------------
+  POST /libros con admin, titulo vacio y anio 1200   (esperado 400)
+--------------------------------------------------------------------------
+HTTP 400
+{
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title":  "One or more validation errors occurred.",
+    "status":  400,
+    "errors":  {
+                   "titulo":  [
+                                  "El titulo es obligatorio",
+                                  "El titulo debe tener entre 1 y 250 caracteres"
+                              ],
+                   "anio_publicacion":  [
+                                            "El anio_publicacion debe estar entre 1400 y 2100"
+                                        ]
+               },
+    "traceId":  "00-e4e2e153e686c20afe0c059bb4a65f91-4b7e1d71698e56cf-00"
+}
+
+--------------------------------------------------------------------------
+  POST /libros con admin, caso valido   (esperado 201)
+--------------------------------------------------------------------------
+HTTP 201
+{
+    "libro_id":  16,
+    "titulo":  "Libro de prueba tecnica",
+    "autor_id":  1,
+    "autor":  "Gabriel Garcia Marquez",
+    "anio_publicacion":  1995,
+    "genero":  "Novela"
+}
+
+--------------------------------------------------------------------------
+  PUT /prestamos/9999 con admin, no existe   (esperado 404)
+--------------------------------------------------------------------------
+HTTP 404
+{
+    "mensaje":  "No existe ningun prestamo con prestamo_id = 9999"
+}
+
+--------------------------------------------------------------------------
+  DELETE /prestamos/9999 con admin, no existe   (esperado 404)
+--------------------------------------------------------------------------
+HTTP 404
+{
+    "mensaje":  "No existe ningun prestamo con prestamo_id = 9999"
+}
+
+--------------------------------------------------------------------------
+  POST /libros con rol usuario (no admin)   (esperado 403)
+--------------------------------------------------------------------------
+HTTP 403

@@ -1,3 +1,6 @@
+using BibliotecaFerreras.Application.Services;
+using Microsoft.Extensions.DependencyInjection;
+
 namespace Microsoft.Extensions.DependencyInjection;
 
 /// <summary>
@@ -7,7 +10,8 @@ public static class ApplicationDependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        // Los servicios se registran aquí en el bloque 2 (IlibroService, IPrestamoService...)
+        services.AddScoped<ILibroService, LibroService>();
+        services.AddScoped<IPrestamoService, PrestamoService>();
         return services;
     }
 }

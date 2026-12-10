@@ -1,0 +1,196 @@
+
+--------------------------------------------------------------------------
+  GET /libros/populares?meses=6   (esperado 200)
+--------------------------------------------------------------------------
+HTTP 200
+{
+    "value":  [
+                  {
+                      "libro_id":  1,
+                      "titulo":  "Cien anos de soledad",
+                      "total_prestamos":  2
+                  },
+                  {
+                      "libro_id":  9,
+                      "titulo":  "La fiesta del chivo",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  3,
+                      "titulo":  "El tunel",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  5,
+                      "titulo":  "La casa de los espiritus",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  4,
+                      "titulo":  "Don Quijote de la Mancha",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  10,
+                      "titulo":  "Como agua para chocolate",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  6,
+                      "titulo":  "Rayuela",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  2,
+                      "titulo":  "El amor en los tiempos del colera",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  7,
+                      "titulo":  "Ficciones",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "libro_id":  11,
+                      "titulo":  "Pedro Paramo",
+                      "total_prestamos":  1
+                  }
+              ],
+    "Count":  10
+}
+
+--------------------------------------------------------------------------
+  GET /prestamos/estadisticas/genero   (esperado 200)
+--------------------------------------------------------------------------
+HTTP 200
+{
+    "value":  [
+                  {
+                      "genero":  "Novela",
+                      "total_prestamos":  8
+                  },
+                  {
+                      "genero":  "Realismo magico",
+                      "total_prestamos":  2
+                  },
+                  {
+                      "genero":  "Novela historica",
+                      "total_prestamos":  1
+                  },
+                  {
+                      "genero":  "Cuentos",
+                      "total_prestamos":  1
+                  }
+              ],
+    "Count":  4
+}
+
+--------------------------------------------------------------------------
+  GET /libros/buscar?genero=Novela&anioDesde=1900   (esperado 200)
+--------------------------------------------------------------------------
+HTTP 200
+{
+    "value":  [
+                  {
+                      "libro_id":  10,
+                      "titulo":  "Como agua para chocolate",
+                      "autor_id":  6,
+                      "autor":  "Laura Esquivel",
+                      "anio_publicacion":  1989,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  13,
+                      "titulo":  "Cronica de una muerte anunciada",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1981,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  2,
+                      "titulo":  "El amor en los tiempos del colera",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1985,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  3,
+                      "titulo":  "El tunel",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1948,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  5,
+                      "titulo":  "La casa de los espiritus",
+                      "autor_id":  4,
+                      "autor":  "Isabel Allende",
+                      "anio_publicacion":  1982,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  8,
+                      "titulo":  "La ciudad y los perros",
+                      "autor_id":  5,
+                      "autor":  "Mario Vargas Llosa",
+                      "anio_publicacion":  1963,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  14,
+                      "titulo":  "La tregua",
+                      "autor_id":  4,
+                      "autor":  "Isabel Allende",
+                      "anio_publicacion":  1960,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  16,
+                      "titulo":  "Libro de prueba tecnica",
+                      "autor_id":  1,
+                      "autor":  "Gabriel Garcia Marquez",
+                      "anio_publicacion":  1995,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  11,
+                      "titulo":  "Pedro Paramo",
+                      "autor_id":  6,
+                      "autor":  "Laura Esquivel",
+                      "anio_publicacion":  1955,
+                      "genero":  "Novela"
+                  },
+                  {
+                      "libro_id":  6,
+                      "titulo":  "Rayuela",
+                      "autor_id":  3,
+                      "autor":  "Julio Cortazar",
+                      "anio_publicacion":  1963,
+                      "genero":  "Novela"
+                  }
+              ],
+    "Count":  10
+}
+
+--------------------------------------------------------------------------
+  GET /libros/antes-de-2000?anio=1999';DROP TABLE Libros;--   (esperado 400: rechazado)
+--------------------------------------------------------------------------
+HTTP 400
+{
+    "type":  "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title":  "One or more validation errors occurred.",
+    "status":  400,
+    "errors":  {
+                   "anio":  [
+                                "The value \u00271999\u0027; DROP TABLE Libros;--\u0027 is not valid."
+                            ]
+               },
+    "traceId":  "00-cf61bc7f6d8b6841f6caac8c1d2e665f-6d21e9d52d79d81b-00"
+}
+
+==========================================================================
+FIN DE LAS PRUEBAS
+==========================================================================

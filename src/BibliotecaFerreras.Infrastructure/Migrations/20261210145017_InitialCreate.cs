@@ -34,7 +34,7 @@ namespace BibliotecaFerreras.Infrastructure.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     titulo = table.Column<string>(type: "character varying(250)", maxLength: 250, nullable: false),
                     autor_id = table.Column<int>(type: "integer", nullable: false),
-                    año_publicacion = table.Column<int>(type: "integer", nullable: false),
+                    anio_publicacion = table.Column<int>(type: "integer", nullable: false),
                     genero = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true)
                 },
                 constraints: table =>
@@ -81,9 +81,9 @@ namespace BibliotecaFerreras.Infrastructure.Migrations
                 column: "autor_id");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Libros_genero_año_publicacion",
+                name: "IX_Libros_genero_anio_publicacion",
                 table: "Libros",
-                columns: new[] { "genero", "año_publicacion" });
+                columns: new[] { "genero", "anio_publicacion" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Prestamos_fecha_devolucion",

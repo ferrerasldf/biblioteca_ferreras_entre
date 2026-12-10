@@ -4,9 +4,8 @@ using Microsoft.EntityFrameworkCore;
 namespace BibliotecaFerreras.Infrastructure.Persistence;
 
 /// <summary>
-/// Contexto de EF Core. Aquí vive el mapeo de las tablas: los nombres de columna
-/// coinciden con los del documento (autor_id, año_publicacion, fecha_devolucion...)
-/// aunque en C# se usen identificadores sin ñ ni tildes por comodidad.
+/// Contexto de EF Core. Aqui vive el mapeo de las tablas: los nombres de columna
+/// coinciden con los del documento (autor_id, anio_publicacion, fecha_devolucion...).
 /// </summary>
 public class BibliotecaContext : DbContext
 {
@@ -43,10 +42,10 @@ public class BibliotecaContext : DbContext
             e.Property(l => l.LibroId).HasColumnName("libro_id").ValueGeneratedOnAdd();
             e.Property(l => l.Titulo).HasColumnName("titulo").IsRequired().HasMaxLength(250);
             e.Property(l => l.AutorId).HasColumnName("autor_id").IsRequired();
-            e.Property(l => l.AnioPublicacion).HasColumnName("año_publicacion").IsRequired();
+            e.Property(l => l.AnioPublicacion).HasColumnName("anio_publicacion").IsRequired();
             e.Property(l => l.Genero).HasColumnName("genero").HasMaxLength(100);
 
-            // Índice para el extra "consulta combinada por género/año/autor"
+            // Índice para el extra "consulta combinada por genero/anio/autor"
             e.HasIndex(l => new { l.Genero, l.AnioPublicacion });
 
             e.HasOne(l => l.Autor)

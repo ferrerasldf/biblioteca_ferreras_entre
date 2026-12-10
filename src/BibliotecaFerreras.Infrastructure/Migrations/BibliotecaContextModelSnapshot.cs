@@ -62,7 +62,7 @@ namespace BibliotecaFerreras.Infrastructure.Migrations
 
                     b.Property<int>("AnioPublicacion")
                         .HasColumnType("integer")
-                        .HasColumnName("año_publicacion");
+                        .HasColumnName("anio_publicacion");
 
                     b.Property<int>("AutorId")
                         .HasColumnType("integer")

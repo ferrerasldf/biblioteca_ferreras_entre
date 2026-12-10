@@ -1,10 +1,24 @@
+using BibliotecaFerreras.API.Auth;
 using BibliotecaFerreras.Infrastructure;
+using BibliotecaFerreras.Infrastructure.Persistence;
 using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // ---------------- Servicios ----------------
 builder.Services.AddControllers();
+
+// Los nombres de campo del JSON salen en snake_case para coincidir con el
+// documento: titulo, autor_id, anio_publicacion, fecha_devolucion...
+// Ojo: los controllers leen Microsoft.AspNetCore.Mvc.JsonOptions (no el de
+// Http.Json, que solo vale para minimal APIs).
+builder.Services.Configure<Microsoft.AspNetCore.Mvc.JsonOptions>(op =>
+{
+    op.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.SnakeCaseLower;
+    op.JsonSerializerOptions.DictionaryKeyPolicy = System.Text.Json.JsonNamingPolicy.SnakeCaseLower;
+});
+
+builder.Services.AddProblemDetails();   // respuestas ProblemDetails en errores
 
 // Swagger (el documento lo pide explícitamente con códigos de error)
 builder.Services.AddEndpointsApiExplorer();
@@ -22,12 +36,14 @@ builder.Services.AddSwaggerGen(cfg =>
 // Capas de la aplicación
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
+builder.Services.AddJwtAuth(builder.Configuration);
 
 var app = builder.Build();
 
 // ---------------- Pipeline ----------------
 
-// Las excepciones no controladas se convierten en 500 con JSON, sin volcar stack trace.
+// Las excepciones no controladas se convierten en 500 con ProblemDetails,
+// sin volcar el stack trace al cliente.
 app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
@@ -43,6 +59,13 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Datos de prueba (autores, libros y préstamos) si la base está vacía
+using (var scope = app.Services.CreateScope())
+{
+    var contexto = scope.ServiceProvider.GetRequiredService<BibliotecaContext>();
+    await SeedDatos.SembrarAsync(contexto);
+}
 
 app.Run();
 

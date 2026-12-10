@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace BibliotecaFerreras.Infrastructure.Migrations
 {
     [DbContext(typeof(BibliotecaContext))]
-    [Migration("20261210141239_InitialCreate")]
+    [Migration("20261210145017_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -65,7 +65,7 @@ namespace BibliotecaFerreras.Infrastructure.Migrations
 
                     b.Property<int>("AnioPublicacion")
                         .HasColumnType("integer")
-                        .HasColumnName("año_publicacion");
+                        .HasColumnName("anio_publicacion");
 
                     b.Property<int>("AutorId")
                         .HasColumnType("integer")

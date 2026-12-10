@@ -1,3 +1,4 @@
-﻿PS F:\Proyectos\biblioteca_ferreras_entre> git log --oneline --stat
-d2421d2 feat: estructura de la soluci├│n, dominio con IBaseRepository y migraci├│n inicial
+PS F:\Proyectos\biblioteca_ferreras_entre> git log --oneline
 
+d7540ab docs: capturas del bloque 1 (migracion, BD, build) y script generador
+d2421d2 feat: estructura de la solucion, dominio con IBaseRepository y migracion inicial

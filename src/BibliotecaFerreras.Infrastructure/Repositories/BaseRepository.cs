@@ -45,12 +45,9 @@ public class BaseRepository<T> : IBaseRepository<T> where T : class
         return Task.CompletedTask;
     }
 
+    // Se resuelve con FindAsync para no depender del nombre de la clave en cada
+    // entidad (AutorId, LibroId, PrestamoId...).
     public virtual async Task<bool> ExistsAsync(int id) =>
-        await _dbSet.AsNoTracking().AnyAsync(e => EF.Property<int>(e, "Id") == id)
-        || await ContarPorClaveAsync(id);
-
-    // FindAsync es la forma fiable de comprobar existencia con la clave real
-    private async Task<bool> ContarPorClaveAsync(int id) =>
         await _dbSet.FindAsync(id) is not null;
 
     public virtual async Task SaveChangesAsync() =>

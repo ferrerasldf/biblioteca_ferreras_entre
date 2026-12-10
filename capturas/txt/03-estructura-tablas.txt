@@ -1,4 +1,4 @@
-﻿PS F:\Proyectos\biblioteca_ferreras_entre> psql -U postgres -d biblioteca_ferreras -c "SELECT ... FROM information_schema.columns"
+PS F:\Proyectos\biblioteca_ferreras_entre> psql -U postgres -d biblioteca_ferreras -c "SELECT ... FROM information_schema.columns"
 
  table_name |   column_name    |        data_type         | is_nullable 
 ------------+------------------+--------------------------+-------------
@@ -8,12 +8,11 @@
  Libros     | libro_id         | integer                  | NO
  Libros     | titulo           | character varying        | NO
  Libros     | autor_id         | integer                  | NO
- Libros     | a├▒o_publicacion  | integer                  | NO
+ Libros     | anio_publicacion | integer                  | NO
  Libros     | genero           | character varying        | YES
  Prestamos  | prestamo_id      | integer                  | NO
  Prestamos  | libro_id         | integer                  | NO
  Prestamos  | fecha_prestamo   | timestamp with time zone | NO
  Prestamos  | fecha_devolucion | timestamp with time zone | YES
 (12 rows)
-
 

@@ -1,3 +1,4 @@
+using BibliotecaFerreras.Domain.Dtos;
 using BibliotecaFerreras.Domain.Entities;
 using BibliotecaFerreras.Domain.Interfaces;
 using BibliotecaFerreras.Infrastructure.Persistence;
@@ -28,12 +29,32 @@ public class PrestamoRepository : BaseRepository<Prestamo>, IPrestamoRepository
                 p.Libro.Titulo))
             .ToListAsync();
 
-    /// <summary>Estadística extra: total de préstamos agrupados por género.</summary>
-    public async Task<IReadOnlyList<ConteoPorGeneroDto>> GetConteoPorGeneroAsync() =>
-        await _context.Set<Prestamo>()
+    /// <summary>
+    /// Estadística extra: total de préstamos agrupados por género.
+    /// Igual que en LibroRepository, se agrupa por la clave foránea y se resuelven
+    /// los géneros en una segunda consulta, porque el GroupBy sobre la navegación
+    /// no es traducible a SQL por EF Core.
+    /// </summary>
+    public async Task<IReadOnlyList<ConteoPorGeneroDto>> GetConteoPorGeneroAsync()
+    {
+        var conteo = await _dbSet
             .AsNoTracking()
-            .GroupBy(p => p.Libro!.Genero)
-            .Select(g => new ConteoPorGeneroDto(g.Key, g.Count()))
-            .OrderByDescending(x => x.TotalPrestamos)
+            .GroupBy(p => p.LibroId)
+            .Select(g => new { LibroId = g.Key, Total = g.Count() })
             .ToListAsync();
+
+        if (conteo.Count == 0)
+            return Array.Empty<ConteoPorGeneroDto>();
+
+        var ids = conteo.Select(c => c.LibroId).ToList();
+        var generos = await _context.Set<Libro>().AsNoTracking()
+            .Where(l => ids.Contains(l.LibroId))
+            .ToDictionaryAsync(l => l.LibroId, l => l.Genero);
+
+        return conteo
+            .GroupBy(c => generos.GetValueOrDefault(c.LibroId))
+            .Select(g => new ConteoPorGeneroDto(g.Key, g.Sum(x => x.Total)))
+            .OrderByDescending(x => x.TotalPrestamos)
+            .ToList();
+    }
 }

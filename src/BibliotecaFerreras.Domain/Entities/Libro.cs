@@ -12,8 +12,8 @@ public class Libro
     public int AutorId { get; set; }
     public Autor? Autor { get; set; }
 
-    // Se llama AnioPublicacion (sin ñ) para evitar problemas de encoding en C#,
-    // pero la columna en BD es "año_publicacion" (mapeado en el DbContext).
+    // Se llama AnioPublicacion (sin ñ) y la columna en BD es "anio_publicacion",
+    // mapeada en el DbContext.
     public int AnioPublicacion { get; set; }
 
     // Único campo nullable de la tabla según el documento
