@@ -253,13 +253,18 @@ Detalle y scripts en [`docs/optimizacion-indice.md`](docs/optimizacion-indice.md
 dotnet test
 ```
 
-**15 pruebas, 0 fallos.** Corren contra `biblioteca_ferreras_test`, una base
+**18 pruebas, 0 fallos.** Corren contra `biblioteca_ferreras_test`, una base
 aparte creada por el propio test, así que nunca tocan los datos de la demo.
 
 | Grupo                        | Cubre                                                                                                                                               |
 |------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
 | `LibrosAntesDe2000Tests` (6) | 200 con datos, ningún año superado, campos exactos, lista vacía, año no numérico → 400, orden ascendente                                            |
 | `LibrosPostTests` (9)        | 201 con token, lectura posterior, autor inexistente → 404, 3 validaciones → 400 con el campo, sin token → 401, rol usuario → 403, token falso → 401 |
+| `PrestamosPutTests` (3)      | 200 con fecha válida, 400 si la fecha es anterior al préstamo, 404 si el préstamo no existe                                                          |
+
+`PrestamosPutTests` cubre un fallo real que apareció al generar las capturas:
+Npgsql rechaza un `DateTime` con `Kind=Unspecified` en una columna `timestamptz`,
+así que el servicio normaliza la fecha a UTC antes de escribir.
 
 ---
 
@@ -317,8 +322,15 @@ porque las herramientas de diseño ya se encargan de aplicar el esquema.
 | `capturas/06a-*.png`, `06b-*.png` | Las 15 pruebas de endpoints |
 | `capturas/07-indice-antes.png` | `EXPLAIN` sin índice |
 | `capturas/08-indice-despues.png` | `EXPLAIN` con índice |
-| `capturas/09-tests.png` | `dotnet test` en verde |
+| `capturas/09-tests.png` | `dotnet test` en verde (18 pruebas) |
 | `capturas/10-swagger.png` | Endpoints, códigos y candado JWT |
+| `capturas/11-respuestas_*.png` | Respuestas reales agrupadas en positivas y negativas |
+| `capturas/12-swagger-ui.png` | Swagger UI completo con tags y descriptions |
+| `capturas/13-swagger-authorize.png` | Diálogo Authorize con el token pegado |
+| `capturas/sw-01 … sw-13` | Cada endpoint ejecutado desde Swagger con su código: 200, 201, 400, 401, 403 y 404 |
+
+Las `sw-*` están hechas contra la UI original (sin tocar el DOM): se abre el
+endpoint, se pulsa *Try it out* → *Execute* y se captura la respuesta real.
 
 Los `.txt` de cada captura están en `capturas/txt/` por si se quieren regenerar:
 
