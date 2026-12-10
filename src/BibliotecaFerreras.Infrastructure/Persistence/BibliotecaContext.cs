@@ -65,11 +65,9 @@ public class BibliotecaContext : DbContext
             e.Property(p => p.FechaPrestamo).HasColumnName("fecha_prestamo").IsRequired();
             e.Property(p => p.FechaDevolucion).HasColumnName("fecha_devolucion");
 
-            // Índice parcial (filtrado) para GET /prestamos/no-devueltos.
-            // Se define aquí para que lo genere la migración; el análisis antes/después
-            // está en docs/optimizacion.md.
-            e.HasIndex(p => p.FechaDevolucion)
-             .HasDatabaseName("IX_Prestamos_fecha_devolucion");
+            // El indice para GET /prestamos/no-devueltos NO se crea aqui a proposito:
+            // vive en la migracion OptimizarPrestamosNoDevueltos para poder medir el
+            // rendimiento antes y despues. Ver docs/optimizacion-indice.md.
 
             e.HasOne(p => p.Libro)
              .WithMany(l => l.Prestamos)

@@ -111,9 +111,6 @@ namespace BibliotecaFerreras.Infrastructure.Migrations
 
                     b.HasKey("PrestamoId");
 
-                    b.HasIndex("FechaDevolucion")
-                        .HasDatabaseName("IX_Prestamos_fecha_devolucion");
-
                     b.HasIndex("LibroId");
 
                     b.ToTable("Prestamos", (string)null);

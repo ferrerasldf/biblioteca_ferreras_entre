@@ -1,0 +1,63 @@
+PS F:\Proyectos\biblioteca_ferreras_entre> psql -d biblioteca_ferreras -f docs/diagnostico/03-despues-del-indice.sql
+
+=== 1. Creacion del indice parcial (igual que la migracion) ===
+CREATE INDEX
+ANALYZE
+
+=== 2. Indices existentes en Prestamos ===
+         indexname         |                                                                             indexdef                                                                              
+---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ PK_Prestamos              | CREATE UNIQUE INDEX "PK_Prestamos" ON public."Prestamos" USING btree (prestamo_id)
+ IX_Prestamos_libro_id     | CREATE INDEX "IX_Prestamos_libro_id" ON public."Prestamos" USING btree (libro_id)
+ IX_Prestamos_no_devueltos | CREATE INDEX "IX_Prestamos_no_devueltos" ON public."Prestamos" USING btree (fecha_devolucion, libro_id) INCLUDE (fecha_prestamo) WHERE (fecha_devolucion IS NULL)
+(3 rows)
+
+
+=== 3. Tamano del indice parcial frente a la tabla ===
+ tamano_indice | tamano_tabla 
+---------------+--------------
+ 808 kB        | 29 MB
+(1 row)
+
+
+=== 4. EXPLAIN (ANALYZE, BUFFERS) CON indice ===
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=535.64..4559.25 rows=20181 width=842) (actual time=1.704..10.736 rows=20005.00 loops=1)
+   Hash Cond: (l.autor_id = a.autor_id)
+   Buffers: shared hit=1261 read=100
+   ->  Hash Join  (cost=522.49..4491.52 rows=20181 width=524) (actual time=1.684..7.736 rows=20005.00 loops=1)
+         Hash Cond: (p.libro_id = l.libro_id)
+         Buffers: shared hit=1260 read=100
+         ->  Bitmap Heap Scan on "Prestamos" p  (cost=510.24..4424.05 rows=20181 width=4) (actual time=1.664..4.200 rows=20005.00 loops=1)
+               Recheck Cond: (fecha_devolucion IS NULL)
+               Heap Blocks: exact=1259
+               Buffers: shared hit=1259 read=100
+               ->  Bitmap Index Scan on "IX_Prestamos_no_devueltos"  (cost=0.00..505.19 rows=20181 width=0) (actual time=1.556..1.556 rows=20005.00 loops=1)
+                     Index Searches: 1
+                     Buffers: shared read=100
+         ->  Hash  (cost=11.00..11.00 rows=100 width=524) (actual time=0.010..0.011 rows=15.00 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=1
+               ->  Seq Scan on "Libros" l  (cost=0.00..11.00 rows=100 width=524) (actual time=0.005..0.007 rows=15.00 loops=1)
+                     Buffers: shared hit=1
+   ->  Hash  (cost=11.40..11.40 rows=140 width=322) (actual time=0.016..0.017 rows=6.00 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 9kB
+         Buffers: shared hit=1
+         ->  Seq Scan on "Autores" a  (cost=0.00..11.40 rows=140 width=322) (actual time=0.012..0.013 rows=6.00 loops=1)
+               Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=176 read=1
+ Planning Time: 0.704 ms
+ Execution Time: 11.291 ms
+(27 rows)
+
+
+=== 5. Limpieza: se borran los prestamos de prueba ===
+DELETE 200000
+ANALYZE
+ prestamos_restantes 
+---------------------
+                  12
+(1 row)
+

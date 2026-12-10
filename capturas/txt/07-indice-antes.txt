@@ -1,0 +1,52 @@
+PS F:\Proyectos\biblioteca_ferreras_entre> psql -d biblioteca_ferreras -f docs/diagnostico/01-antes-del-indice.sql
+
+=== 1. Limpieza y carga de datos de prueba ===
+DELETE 400000
+INSERT 0 200000
+
+=== 2. Borrado del indice parcial (estado SIN indice) ===
+DROP INDEX
+ANALYZE
+ total_prestamos | no_devueltos 
+-----------------+--------------
+          200012 |        20005
+(1 row)
+
+
+=== 3. Indices existentes en Prestamos ===
+       indexname       |                                      indexdef                                      
+-----------------------+------------------------------------------------------------------------------------
+ PK_Prestamos          | CREATE UNIQUE INDEX "PK_Prestamos" ON public."Prestamos" USING btree (prestamo_id)
+ IX_Prestamos_libro_id | CREATE INDEX "IX_Prestamos_libro_id" ON public."Prestamos" USING btree (libro_id)
+(2 rows)
+
+
+=== 4. EXPLAIN (ANALYZE, BUFFERS) SIN indice ===
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Hash Join  (cost=25.40..5846.59 rows=20048 width=842) (actual time=0.040..19.601 rows=20005.00 loops=1)
+   Hash Cond: (l.autor_id = a.autor_id)
+   Buffers: shared hit=3714
+   ->  Hash Join  (cost=12.25..5779.22 rows=20048 width=524) (actual time=0.019..16.578 rows=20005.00 loops=1)
+         Hash Cond: (p.libro_id = l.libro_id)
+         Buffers: shared hit=3713
+         ->  Seq Scan on "Prestamos" p  (cost=0.00..5712.12 rows=20048 width=4) (actual time=0.004..13.455 rows=20005.00 loops=1)
+               Filter: (fecha_devolucion IS NULL)
+               Rows Removed by Filter: 180007
+               Buffers: shared hit=3712
+         ->  Hash  (cost=11.00..11.00 rows=100 width=524) (actual time=0.008..0.008 rows=15.00 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=1
+               ->  Seq Scan on "Libros" l  (cost=0.00..11.00 rows=100 width=524) (actual time=0.003..0.005 rows=15.00 loops=1)
+                     Buffers: shared hit=1
+   ->  Hash  (cost=11.40..11.40 rows=140 width=322) (actual time=0.015..0.016 rows=6.00 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 9kB
+         Buffers: shared hit=1
+         ->  Seq Scan on "Autores" a  (cost=0.00..11.40 rows=140 width=322) (actual time=0.012..0.013 rows=6.00 loops=1)
+               Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=97
+ Planning Time: 0.486 ms
+ Execution Time: 20.134 ms
+(24 rows)
+

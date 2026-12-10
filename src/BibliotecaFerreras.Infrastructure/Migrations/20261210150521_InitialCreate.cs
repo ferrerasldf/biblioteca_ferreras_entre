@@ -86,11 +86,6 @@ namespace BibliotecaFerreras.Infrastructure.Migrations
                 columns: new[] { "genero", "anio_publicacion" });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Prestamos_fecha_devolucion",
-                table: "Prestamos",
-                column: "fecha_devolucion");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Prestamos_libro_id",
                 table: "Prestamos",
                 column: "libro_id");
